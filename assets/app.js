@@ -168,8 +168,21 @@ function renderWA(user){const body=document.getElementById('waBody');if(!body)re
   };
   document.querySelectorAll("[data-lesson]").forEach(btn=>btn.addEventListener("click",()=>{const item=lessons[btn.dataset.lesson];if(item){trustLog("Learning Academy","lesson_opened",{lesson:btn.dataset.lesson});toast(item[0]+": "+item[1]);}}));
   document.querySelectorAll("[data-article]").forEach(btn=>btn.addEventListener("click",()=>{const item=lessons[btn.dataset.article];if(item){trustLog("Insights","article_preview_opened",{article:btn.dataset.article});toast(item[0]+": "+item[1]);}}));
-  document.querySelectorAll("[data-service]").forEach(a=>a.addEventListener("click",()=>{const key=a.dataset.service;const labels={nav:"NAV & IDCW",factsheet:"Factsheets and portfolio disclosures",ter:"Total expense ratio",forms:"Forms and downloads",help:"Help and grievance redressal"};$("serviceMessage").textContent=labels[key]+" will connect to TRUST's verified disclosure or service endpoint in the production implementation. No live data is displayed in this prototype.";trustLog("Investor Information","service_selected",{service:key});}));
-  document.querySelectorAll("[data-doc]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("serviceMessage").textContent=a.dataset.doc+": this document link is a placeholder until the official TRUST-approved document repository is connected.";trustLog("Disclosure Centre","document_category_selected",{document:a.dataset.doc});}));
+  const serviceLinks={
+    nav:{label:"Current NAV, historical NAV and latest dividend",url:"https://www.trustmf.com/navs"},
+    factsheet:{label:"Official monthly factsheet and portfolio disclosures",url:"https://www.trustmf.com/Content/2026/11/TRUSTMF%20Fact_20261113175222.pdf"},
+    ter:{label:"Total expense ratio and statutory disclosures",url:"https://www.trustmf.com/disclosures"},
+    forms:{label:"Official forms and investor documents",url:"https://www.trustmf.com/"},
+    help:{label:"Investor service contact and grievance support",url:"https://www.trustmf.com/contact-us"}
+  };
+  document.querySelectorAll("[data-service]").forEach(a=>{const d=serviceLinks[a.dataset.service];if(d){a.href=d.url;a.target="_blank";a.rel="noopener";}a.addEventListener("click",()=>{if(!d)return;$("serviceMessage").innerHTML=escapeHTML(d.label)+' — <a href="'+d.url+'" target="_blank" rel="noopener">Open official TRUST source ↗</a>';trustLog("Investor Information","service_selected",{service:a.dataset.service});});});
+  const documentLinks={
+    "SID / KIM / SAI":"https://www.trustmf.com/our-products",
+    "Investor charter":"https://www.trustmf.com/trustmfsys/wp-content/uploads/2024/03/Investor_Charter.pdf",
+    "Riskometer and disclosures":"https://www.trustmf.com/disclosures",
+    "Unclaimed dividend / redemption":"https://www.trustmf.com/disclosures"
+  };
+  document.querySelectorAll("[data-doc]").forEach(a=>{const url=documentLinks[a.dataset.doc];if(url){a.href=url;a.target="_blank";a.rel="noopener";}a.addEventListener("click",()=>{if(!url)return;$("serviceMessage").innerHTML=escapeHTML(a.dataset.doc)+' — <a href="'+url+'" target="_blank" rel="noopener">Open official TRUST document ↗</a>';trustLog("Disclosure Centre","document_category_selected",{document:a.dataset.doc});});});
   $("mobileMenu")?.addEventListener("click",()=>{const nav=$("corpLinks"),open=nav.classList.toggle("open");$("mobileMenu").setAttribute("aria-expanded",String(open));trustLog("Navigation","mobile_menu_toggled",{open});});
   document.querySelectorAll(".corp-links a").forEach(a=>a.addEventListener("click",()=>{$("corpLinks").classList.remove("open");$("mobileMenu")?.setAttribute("aria-expanded","false");trustLog("Navigation","section_opened",{section:a.getAttribute("href")});}));
   document.querySelectorAll('a[href^="#"]').forEach(a=>{if(!a.dataset.service&&!a.dataset.doc)a.addEventListener("click",()=>{const target=a.getAttribute("href");if(target&&target.length>1)trustLog("Navigation","anchor_navigation",{target});});});
