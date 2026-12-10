@@ -212,8 +212,8 @@ document.querySelectorAll(".faq-list details").forEach((item,index)=>{
 (function(){
  const $=id=>document.getElementById(id);
  const track=(feature,action,details={})=>window.TRUSTExperienceLog?.track(feature,action,details);
- const rupees=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
- const short=n=>{n=Number(n)||0;if(n>=10000000)return "₹"+(n/10000000).toFixed(2)+" Cr";if(n>=100000)return "₹"+(n/100000).toFixed(2)+" L";return rupees(n);};
+ const rupees=n=>{n=Number(n)||0;return (n<0?"-":"")+"₹"+Math.round(Math.abs(n)).toLocaleString("en-IN");};
+ const short=n=>{n=Number(n)||0;const sign=n<0?"-":"";n=Math.abs(n);if(n>=10000000)return sign+"₹"+(n/10000000).toFixed(2)+" Cr";if(n>=100000)return sign+"₹"+(n/100000).toFixed(2)+" L";return rupees(sign?-n:n);};
  const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const profiles={
   flexi:{name:"TRUSTMF Flexi Cap Fund",category:"Equity · Flexi Cap",risk:"Very High",directNav:"₹13.59",regularNav:"₹13.02",aum:"₹1,020.18 Cr",min:"₹1,000",objective:"Dynamic equity exposure across large, mid and small-cap stocks."},
@@ -272,8 +272,7 @@ document.querySelectorAll(".faq-list details").forEach((item,index)=>{
   }
   if(activePlan==="swp"){
    const [corpus,withdrawal,years,annualReturn]=v,n=years*12,r=monthly(annualReturn);let balance=corpus,total=0,months=0,exhausted=false;
-   for(let m=0;m<n;m++){balance*=1+r;balance-=withdrawal;if(balance<0){balance=0;exhausted=true;months=m+1;break;}total+=withdrawal;months=m+1;}
-   if(exhausted)total=months*withdrawal;
+   for(let m=0;m<n;m++){balance*=1+r;const paid=Math.min(withdrawal,balance);balance-=paid;total+=paid;months=m+1;if(paid<withdrawal){balance=0;exhausted=true;break;}}
    cards=[result("ESTIMATED ENDING CORPUS",short(balance),exhausted?"Corpus exhausted during period":"After selected withdrawal period"),result("TOTAL WITHDRAWALS",short(total),"Assumes fixed monthly amount"),result("MODELLED WITHDRAWAL MONTHS",String(months),exhausted?"Corpus depleted":"Full selected period")];
    explain="The model credits an effective monthly return at the start of each month and deducts the fixed withdrawal at month-end. It excludes tax, exit loads, inflation-linked withdrawal increases and market volatility. Real SWP outcomes are not smooth or guaranteed.";
   }
