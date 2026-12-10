@@ -9,6 +9,7 @@ CORPORATE WEBSITE FEATURES
 - TRUST at-a-glance metrics: ₹9,038.54 Cr AUM, 11 schemes, 18,500+ distribution partners, 20 locations, 2.86 lakh folios and 2.32 lakh unique investors, sourced from the official November 2026 NFO presentation; all are dated snapshots.
 - Current NFO spotlight for TRUSTMF Balanced Advantage Fund, using official offer details checked on 10 December 2026. NFO period 1–15 December 2026; minimum investment ₹1,000; scheme riskometer Very High; benchmark CRISIL Hybrid 50+50 – Moderate Index; 1% exit load for redemption/switch-out within 180 days, nil thereafter. The official offer page is linked. This time-sensitive section must be refreshed after the offer period and whenever official terms change.
 - TRUST investment philosophy section: Terminal Value Investing, with Leadership, Intangibles and Megatrends.
+- Investment leadership cards for Mihir Vora (CIO), Saurabh Kataria (Head – Equities) and Jalpan Shah (Head – Fixed Income), summarised from the official Balanced Advantage Fund NFO materials.
 - Goal Studio with life-goal selector, inflation-adjusted future goal value and illustrative SIP calculation.
 - Guided investor starting-point journey: three-step education pathway based on investor stage, time horizon and comfort with market fluctuations. Not a risk assessment or recommendation.
 - Fund category explorer with filters and search.
