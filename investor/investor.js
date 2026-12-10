@@ -31,8 +31,8 @@ if(step===2)b='<h3>Switch amount</h3>'+field('Amount to switch (₹)','txAmount'
 if(step===3)b=review();
 }else if(transactionType==='Redemption'){
 if(step===0)b='<h3>Select holding to redeem</h3>'+select('Folio / scheme','txSource',['Folio 4821 · Equity Opportunities','Folio 4821 · Short Duration','Folio 7390 · Balanced Advantage'],'Folio 4821 · Equity Opportunities');
-if(step===1)b='<h3>Redemption instruction</h3>'+select('Redeem by',['Amount (₹)','Units','All units'],'Amount (₹)')+field('Amount (₹)','txAmount','10000','number','min="1"');
-if(step===2)b='<h3>Bank & review</h3>'+select('Registered payout bank','txBank',['HDFC Bank · •••• 6789','ICICI Bank · •••• 4321'],demo.bank)+field('Expected payout account IFSC','txIfsc',demo.ifsc)+review();
+if(step===1)b='<h3>Redemption instruction</h3>'+select('Redeem by','txRedeemBy',['Amount (₹)','Units','All units'],'Amount (₹)')+field('Amount (₹)','txAmount','10000','number','min="1"');
+if(step===2)b='<h3>Bank & review</h3>'+select('Registered payout bank','txBank',['HDFC Bank · •••• 6789','ICICI Bank · •••• 4321'],demo.bank)+field('Expected payout account IFSC','txIfsc',demo.ifsc);
 if(step===3)b=review();
 }else if(transactionType==='Manage SIP'){
 if(step===0)b='<h3>Select an active SIP</h3>'+select('SIP instruction','txSipSelect',['Equity Opportunities · ₹5,000 / month','Short Duration · ₹5,000 / month','Balanced Advantage · ₹5,000 / month'],'Equity Opportunities · ₹5,000 / month');
