@@ -60,3 +60,6 @@
 .scheme-link{display:inline-block;margin-top:14px;color:#9a7a43;font-size:8px;font-weight:700}.scheme-link:hover{text-decoration:underline}
 .scheme-card .scheme-facts>div{align-items:flex-start}.scheme-card .scheme-facts b{max-width:62%;overflow-wrap:anywhere}
 @media(max-width:760px){.scheme-card .scheme-facts>div{padding:8px 0}}
+
+
+.demo-ribbon a{font-size:8px;font-weight:700;color:#987843;text-decoration:underline;text-underline-offset:3px}
