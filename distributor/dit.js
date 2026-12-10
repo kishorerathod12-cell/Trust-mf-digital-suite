@@ -53,7 +53,7 @@ $('exportReport').onclick=exportTransactions;document.querySelectorAll('[data-ex
 const authScreen=$('authScreen'),appShell=document.querySelector('.app-shell');
 function enterWorkspace(user){authScreen.hidden=true;appShell.hidden=false;const display=(user||'Arjun Rao').trim();document.querySelectorAll('.partner-card b,.user-menu b').forEach(el=>el.textContent=display.includes('@')?'Demo Distributor':display);toast('Welcome to the TRUST DIT demo workspace.');}
 $('loginForm').onsubmit=e=>{e.preventDefault();if($('loginUser').value.trim()!=='demo@trustmf.com'||$('loginPassword').value!=='TrustDemo@123'){toast('Use the displayed demo credentials to sign in.');return}enterWorkspace('Arjun Rao')};
-$('demoLogin').onclick=()=>{ $('loginUser').value='demo@trustmf.com';$('loginPassword').value='TrustDemo@123';enterWorkspace('Arjun Rao')};
+
 $('forgotPassword').onclick=()=>toast('Password reset is not connected in this demo. Contact partner support for assistance.');
 $('openEmpanelment').onclick=()=>{$('loginCard').hidden=true;$('empanelmentEntry').hidden=true;$('empanelmentCard').hidden=false};
 $('backToLogin').onclick=()=>{$('empanelmentCard').hidden=true;$('loginCard').hidden=false;$('empanelmentEntry').hidden=false};
