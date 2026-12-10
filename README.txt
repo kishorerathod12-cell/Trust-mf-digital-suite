@@ -19,6 +19,7 @@ CORPORATE WEBSITE FEATURES
 - Dynamic projection chart and CSV download for planning assumptions/results.
 - Educational risk-perspective questionnaire (not a validated risk profiler).
 - Learning Academy and Insights reader with expanded educational modules, takeaways, accessible modal navigation and keyboard controls.
+- Searchable 18-term investor glossary across fund basics, transactions, risk/returns and scheme documents.
 - Investor FAQs and disclosure navigation connected to official TRUST NAV, factsheet, disclosure, investor charter and contact sources.
 - Investor support centre with official TRUST contact links and grievance escalation guidance.
 - Experience Diagnostics: browser-console and on-page feature/action logging. Logs contain interaction metadata only; no PAN, folio, account, phone, email or investor portfolio data is collected.
