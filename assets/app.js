@@ -249,6 +249,13 @@ document.querySelectorAll(".faq-list details").forEach((item,index)=>{
    explain="CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1. It smooths the growth rate mathematically and does not describe the actual path or volatility of returns. Enter values from a real statement only when you have them.";
   }
   $("planResults").innerHTML=cards.join("");$("planExplain").textContent=explain;
+  let series=[],caption="Scenario value over time",startLabel="Start",endLabel="End";
+  if(activePlan==="goal"||activePlan==="education"){const [today,years,inflation,annualReturn]=v,n=years*12,future=today*Math.pow(1+inflation/100,years),sip=annuityDuePayment(future,monthly(annualReturn),n),r=monthly(annualReturn);let bal=0;for(let m=1;m<=n;m++){bal=(bal+sip)*(1+r);if(m%12===0||m===n)series.push(bal);}caption="Illustrative accumulation path";endLabel=years+" years";}
+  if(activePlan==="retirement"){const [expense,years,duration,inflation,pre,post]=v,first=expense*Math.pow(1+inflation/100,years),n=duration*12,r=monthly(post),g=monthly(inflation);let corpus=0;for(let m=0;m<n;m++)corpus+=first*Math.pow(1+g,m)/Math.pow(1+r,m+1);const sip=annuityDuePayment(corpus,monthly(pre),years*12),rate=monthly(pre);let bal=0;for(let m=1;m<=years*12;m++){bal=(bal+sip)*(1+rate);if(m%12===0||m===years*12)series.push(bal);}caption="Illustrative corpus accumulation";endLabel=years+" years";}
+  if(activePlan==="swp"){const [corpus,withdrawal,years,annualReturn]=v,n=years*12,r=monthly(annualReturn);let bal=corpus;series.push(bal);for(let m=1;m<=n;m++){bal=Math.max(0,bal*(1+r)-withdrawal);if(m%12===0||m===n)series.push(bal);if(bal===0)break;}caption="Illustrative corpus after withdrawals";endLabel=years+" years";}
+  if(activePlan==="stp"){const [corpus,transfer,years,sourceReturn,targetReturn]=v,n=years*12,rs=monthly(sourceReturn),rt=monthly(targetReturn);let source=corpus,target=0;series.push(target);for(let m=1;m<=n;m++){source*=1+rs;target*=1+rt;const amount=Math.min(transfer,source);source-=amount;target+=amount;if(m%12===0||m===n)series.push(target);if(source<=0)break;}caption="Illustrative destination value";endLabel=years+" years";}
+  if(activePlan==="cagr"){const [start,end,years]=v;for(let y=0;y<=years;y++)series.push(start*Math.pow(end/start,y/years));caption="Illustrative compound growth path";endLabel=years+" years";}
+  if(series.length<2)series=[0,1];const max=Math.max(...series,1),min=Math.min(0,...series),span=Math.max(1,max-min),pts=series.map((value,i)=>{const x=24+(556*i/(series.length-1)),y=125-((value-min)/span)*100;return x.toFixed(1)+","+y.toFixed(1);}).join(" ");$("planChartLine").setAttribute("points",pts);$("planChartCaption").textContent=caption;$("planChartStart").textContent=startLabel;$("planChartEnd").textContent=endLabel;
  }
  function selectPlan(name){
   activePlan=name;const d=definitions[name];document.querySelectorAll(".planning-tab").forEach(b=>{const on=b.dataset.plan===name;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});
@@ -260,4 +267,48 @@ document.querySelectorAll(".faq-list details").forEach((item,index)=>{
  $("planSample")?.addEventListener("click",()=>{const d=definitions[activePlan];d.fields.forEach((f,i)=>$("plan_"+f[0]).value=d.sample[i]);computePlan();track("Planning Suite","sample_scenario_loaded",{calculator:activePlan});});
  selectPlan("goal");
  track("Corporate Website","advanced_features_ready",{scheme_profiles:Object.keys(profiles).length,planning_tools:Object.keys(definitions).length});
+})();
+
+$("downloadPlan")?.addEventListener("click",()=>{
+ const d=definitions[activePlan],rows=[["TRUST 360 — Illustrative planning summary"],["Calculator",d.title],["Generated locally",new Date().toLocaleString("en-IN")],["IMPORTANT","Illustration only. Not investment advice or a return forecast."],[],["Assumption","Value"]];
+ d.fields.forEach(f=>rows.push([f[1],$("plan_"+f[0]).value]));
+ rows.push([],["Output","Value"]);
+ document.querySelectorAll("#planResults .planning-result").forEach(el=>rows.push([el.querySelector("small")?.textContent||"Result",el.querySelector("strong")?.textContent||""]));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));const a=document.createElement("a");a.href=url;a.download="trust-360-"+activePlan+"-illustration.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);track("Planning Suite","summary_downloaded",{calculator:activePlan});
+});
+
+/* Guided investor starting-point flow */
+(function(){
+ const $=id=>document.getElementById(id),track=(feature,action,details={})=>window.TRUSTExperienceLog?.track(feature,action,details);
+ const steps=[
+  {q:"Where are you in your investment journey?",sub:"Choose the option that best describes you today.",opts:[["new","I'm new to mutual funds"],["existing","I already invest and want to learn more"],["goal","I'm exploring options for a specific goal"]]},
+  {q:"When might you need this money?",sub:"Think about the time horizon for this particular goal.",opts:[["short","Within the next 3 years"],["medium","In 3 to 5 years"],["long","More than 5 years from now"]]},
+  {q:"How do you feel about investment value moving up and down?",sub:"There is no right answer. Be honest about your comfort with uncertainty.",opts:[["cautious","I prefer lower fluctuations"],["balanced","I can accept some ups and downs"],["growth","I understand and can tolerate significant fluctuations"]]}
+ ];
+ let step=0,answers=[];
+ function render(){
+  const d=steps[step];$("journeyStepLabel").textContent="STEP 0"+(step+1)+" / 03";$("journeyStepProgress").textContent=Math.round((step+1)/3*100)+"% COMPLETE";$("journeyProgressBar").style.width=((step+1)/3*100)+"%";$("journeyQuestion").textContent=d.q;$("journeySubtext").textContent=d.sub;$("journeyChoices").innerHTML="";
+  d.opts.forEach(([value,label])=>{const b=document.createElement("button");b.type="button";b.className="journey-choice"+(answers[step]===value?" active":"");b.textContent=label;b.addEventListener("click",()=>{answers[step]=value;render();track("Investor Journey","answer_selected",{step:step+1,choice:value});});$("journeyChoices").appendChild(b);});
+  $("journeyBack").disabled=step===0;$("journeyNext").disabled=!answers[step];$("journeyNext").textContent=step===2?"Build my checklist →":"Continue →";
+ }
+ function complete(){
+  const [intent,horizon,comfort]=answers;let title="Your learning path starts here",intro="Use this checklist to explore the questions that matter before investing.",items=[];
+  if(intent==="new"){title="A confident first step";intro="Start with the basics, understand the process and learn how to review a scheme before you invest.";items.push(["Learn the mutual fund basics","Understand units, NAV, scheme objectives, costs and the role of the AMC."],["Know the account-opening process","Review KYC requirements, nomination, bank mandate and investor servicing steps."]);}
+  if(intent==="existing"){title="Make your next review more meaningful";intro="Build on what you know by reviewing your goals, portfolio context and scheme disclosures.";items.push(["Review your existing goals","Check whether your time horizon, cash-flow needs and risk capacity have changed."],["Read current scheme disclosures","Review the latest factsheet, portfolio, riskometer, expense ratio and scheme documents."]);}
+  if(intent==="goal"){title="Turn a goal into useful questions";intro="Translate your goal into a time horizon, future cost and a plan for reviewing progress.";items.push(["Quantify the future cost","Use the Goal Studio and education or retirement planner with realistic inflation assumptions."],["Understand the time horizon","Explore how liquidity needs and market volatility interact with your goal date."]);}
+  if(horizon==="short")items.push(["Understand liquidity and capital risk","Learn about debt and money-market categories, credit risk, interest-rate risk and exit conditions."]);
+  if(horizon==="medium")items.push(["Compare asset-class characteristics","Learn how debt and hybrid strategies differ in allocation, volatility and risks."]);
+  if(horizon==="long")items.push(["Explore long-horizon investing concepts","Learn about equity and passive strategies, diversification, volatility and the possibility of loss."]);
+  if(comfort==="cautious")items.push(["Read the riskometer carefully","Understand downside scenarios, credit quality, interest-rate sensitivity and whether you can tolerate temporary losses."]);
+  if(comfort==="balanced")items.push(["Understand diversification","Explore how different asset classes behave and why diversification cannot eliminate risk."]);
+  if(comfort==="growth")items.push(["Study volatility and drawdowns","Understand market cycles, concentration, liquidity and the possibility of significant losses."]);
+  items.push(["Review before taking action","Read the SID, KIM, SAI, latest factsheet and all applicable disclosures. Seek regulated personalised advice where needed."]);
+  $("journeyResultTitle").textContent=title;$("journeyResultIntro").textContent=intro;$("journeyChecklist").innerHTML=items.map((it,i)=>'<div class="journey-check-item"><span>0'+(i+1)+'</span><div><b>'+it[0]+'</b><small>'+it[1]+'</small></div></div>').join("");
+  $("journeyResult").hidden=false;$("journey-builder").querySelector(".journey-builder-layout").hidden=true;$("journeyResult").scrollIntoView({behavior:"smooth",block:"nearest"});track("Investor Journey","checklist_generated",{investor_stage:intent,horizon,comfort,checklist_items:items.length});
+ }
+ $("journeyNext")?.addEventListener("click",()=>{if(!answers[step])return;if(step<2){step++;render();}else complete();});
+ $("journeyBack")?.addEventListener("click",()=>{if(step>0){step--;render();}});
+ $("journeyRestart")?.addEventListener("click",()=>{step=0;answers=[];$("journeyResult").hidden=true;$("journey-builder").querySelector(".journey-builder-layout").hidden=false;render();track("Investor Journey","restarted");});
+ render();
 })();
