@@ -25,3 +25,17 @@
 .new-investor-welcome[hidden],#existingInvestorDashboard[hidden]{display:none!important}
 @media(max-width:850px){.scheme-nav{height:auto}.i-header nav{flex-wrap:wrap}.scheme-menu{right:-20px}}
 @media(max-width:600px){.scheme-nav-trigger{font-size:10px}.scheme-menu{width:min(320px,90vw);right:0}.new-investor-welcome{padding:28px 20px}.new-investor-welcome h2{font-size:27px}}
+
+/* ZBF completion: keep the next action prominent and centred in the visible dialog */
+.flow-dialog{display:flex;flex-direction:column;overflow:hidden}
+.flow-body{overflow-y:auto;flex:1;min-height:0}
+.flow-footer{flex:0 0 auto;background:#fff;position:sticky;bottom:0;z-index:2}
+.flow-footer.zbf-success-footer{display:none}
+.zbf-success{max-width:500px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:10px 8px!important}
+.zbf-success h3{font-size:25px!important;line-height:1.25}
+.zbf-success>p:first-of-type{font-size:12px;line-height:1.7;color:#596879;max-width:420px;margin:0 auto 16px!important}
+.zbf-success-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin:20px auto 4px}
+.zbf-success-actions .invest-primary{font-size:13px;padding:15px 26px;min-width:min(340px,100%);box-shadow:0 8px 22px #a5802c35}
+.zbf-success-actions .i-secondary{font-size:10px}
+@media(min-height:700px){.flow-dialog:has(.zbf-success){min-height:min(650px,88vh)}}
+@media(max-width:600px){.zbf-success{padding:8px 0!important}.zbf-success h3{font-size:22px!important}.zbf-success-actions .invest-primary{width:100%;min-width:0}.flow-dialog{max-height:96vh}}
