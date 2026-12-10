@@ -315,3 +315,56 @@
  .portal-dropdown-panel{position:fixed;top:118px;right:12px;width:min(310px,calc(100vw - 24px))}
 }
 @media(max-width:390px){.corp-nav-in{gap:8px}.corp-brand .trust-logo{width:158px}.portal-trigger{padding:9px 10px;font-size:9px;gap:6px}.distributor-login{padding:9px 8px;font-size:8px}}
+
+
+/* Refined corporate portal actions — balanced spacing, clear hierarchy */
+.corp-nav-in{gap:clamp(12px,1.25vw,20px)}
+.corp-brand{min-width:154px}
+.corp-brand .trust-logo{width:174px;height:auto;display:block}
+.corp-links{gap:clamp(10px,1.25vw,19px);white-space:nowrap}
+.corp-links summary,.corp-links .nav-direct{font-size:10px;letter-spacing:.05px}
+.header-search-trigger{height:40px;padding:0 11px;border-color:#d8d1c4;background:transparent}
+.corp-actions{gap:9px;flex-shrink:0}
+.corp-actions .btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:.15px}
+.corp-actions .header-kyc{padding:0 12px}
+.portal-trigger{padding:0 15px!important;min-width:142px;justify-content:space-between!important;background:#102b46!important;border:1px solid #102b46!important;color:#fff!important;box-shadow:0 4px 12px #102b4618}
+.portal-trigger:hover{background:#183b5c!important}
+.portal-trigger span{margin:0!important;color:#d9bd82!important;font-size:16px!important}
+.portal-dropdown-panel{top:calc(100% + 12px);width:318px;padding:9px;border-radius:3px;border:1px solid #e7e0d4;box-shadow:0 18px 48px #0c20352b;animation:portalDropIn .16s ease-out}
+@keyframes portalDropIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.portal-dropdown-panel:before{right:34px}
+.portal-dropdown-panel:after{content:"INVESTOR ACCESS";display:block;padding:11px 12px 9px;color:#9b7b43;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.portal-dropdown-panel>a{gap:13px;padding:13px 12px;border-radius:2px;border-bottom:1px solid #eee9df}
+.portal-dropdown-panel>a:last-child{border-bottom:0}
+.portal-dropdown-panel>a:hover{background:#f7f5ef}
+.portal-option-icon{width:38px;height:38px;flex-basis:38px;border-radius:2px;background:#f1ecdf;color:#96733a;font-size:18px}
+.portal-dropdown-panel b{font-size:11px;letter-spacing:.1px}
+.portal-dropdown-panel small{font-size:9px;color:#75818c}
+.distributor-login{min-height:42px!important;padding:0 13px!important;border:1px solid #cfc5b2!important;background:transparent!important;color:#243b52!important;border-radius:2px!important;font-size:10px!important}
+.distributor-login span{color:#a5802c;font-size:13px}
+.distributor-login:hover{background:#f1eee7!important;border-color:#a5802c!important}
+@media(max-width:1180px) and (min-width:761px){
+ .corp-nav-in{gap:10px}.corp-brand{min-width:135px}.corp-brand .trust-logo{width:148px}
+ .corp-links{gap:9px}.corp-links summary,.corp-links .nav-direct{font-size:9px}
+ .header-search-trigger{padding:0 8px}.corp-actions{gap:6px}
+ .corp-actions .header-kyc{display:none}
+ .portal-trigger{min-width:126px;padding:0 10px!important}
+ .distributor-login{padding:0 9px!important;font-size:9px!important}
+}
+@media(max-width:760px){
+ .corp-nav-in{height:70px;gap:9px}
+ .corp-brand{min-width:0}.corp-brand .trust-logo{width:148px;max-width:36vw}
+ .corp-actions{gap:6px}
+ .portal-trigger{min-width:0;min-height:39px!important;padding:0 10px!important;font-size:9px!important}
+ .portal-trigger span{margin-left:5px!important}
+ .distributor-login{min-height:39px!important;padding:0 9px!important;font-size:9px!important}
+ .portal-dropdown-panel{position:absolute;top:calc(100% + 10px);right:0;left:auto;width:min(310px,calc(100vw - 24px));z-index:120}
+ .portal-dropdown-panel:before{right:30px}
+}
+@media(max-width:390px){
+ .corp-brand .trust-logo{width:128px;max-width:34vw}
+ .corp-nav-in{gap:6px}
+ .portal-trigger{padding:0 8px!important;font-size:8px!important}
+ .distributor-login{padding:0 7px!important;font-size:8px!important}
+ .header-search-trigger{width:32px;height:36px}
+}
