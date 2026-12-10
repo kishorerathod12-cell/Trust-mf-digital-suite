@@ -55,3 +55,8 @@
 
 
 .fund-detail-panel{background:#fff;border:1px solid #e2dacc;padding:22px;margin-top:16px}.fund-detail-head{display:flex;justify-content:space-between;align-items:flex-start}.fund-detail-head h3{font:500 23px 'Playfair Display',serif;color:#18344f;margin:7px 0}.fund-detail-head button{border:0;background:#f3f0e9;width:32px;height:32px;font-size:21px;cursor:pointer;color:#18344f}.fund-detail-panel>p{font-size:10px;line-height:1.8;color:#6f7e8d;max-width:850px}.fund-detail-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.fund-detail-checks>div{background:#f7f6f2;padding:13px}.fund-detail-checks b{display:block;font:600 12px 'Playfair Display',serif;color:#1a3650;margin-bottom:6px}.fund-detail-checks span{font-size:8px;line-height:1.65;color:#7b8995}@media(max-width:650px){.fund-detail-checks{grid-template-columns:1fr}}
+
+
+.scheme-link{display:inline-block;margin-top:14px;color:#9a7a43;font-size:8px;font-weight:700}.scheme-link:hover{text-decoration:underline}
+.scheme-card .scheme-facts>div{align-items:flex-start}.scheme-card .scheme-facts b{max-width:62%;overflow-wrap:anywhere}
+@media(max-width:760px){.scheme-card .scheme-facts>div{padding:8px 0}}
