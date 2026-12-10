@@ -312,3 +312,27 @@ $("downloadPlan")?.addEventListener("click",()=>{
  $("journeyRestart")?.addEventListener("click",()=>{step=0;answers=[];$("journeyResult").hidden=true;$("journey-builder").querySelector(".journey-builder-layout").hidden=false;render();track("Investor Journey","restarted");});
  render();
 })();
+
+
+/* Asset allocation playground — no recommendation or performance projection */
+(function(){
+ const $=id=>document.getElementById(id),track=(feature,action,details={})=>window.TRUSTExperienceLog?.track(feature,action,details);
+ const presets={cautious:[20,70,10],balanced:[50,40,10],growth:[75,20,5]};
+ const names=["Equity","Debt","Cash / Other"];
+ function update(){
+  const vals=[$("equityAllocation").valueAsNumber,$("debtAllocation").valueAsNumber,$("cashAllocation").valueAsNumber],sum=vals.reduce((a,b)=>a+b,0);
+  ["equity","debt","cash"].forEach((k,i)=>{$(k+"Value").textContent=vals[i]+"%";$(k+"Legend").textContent=vals[i]+"%";});
+  $("allocationTotal").textContent=sum+"%";$("allocationRingTotal").textContent=sum+"%";
+  const ok=sum===100;$("allocationWarning").hidden=ok;$("allocationRing").style.background=ok?"conic-gradient(#b99754 0 "+vals[0]+"%,#5f8299 "+vals[0]+"% "+(vals[0]+vals[1])+"%,#d9d6ce "+(vals[0]+vals[1])+"% 100%)":"conic-gradient(#e6e1d8 0 100%)";
+  let insight="Equity exposure can increase sensitivity to equity-market movements. Debt investments carry interest-rate and credit risks. Cash and cash equivalents may support liquidity but can lose purchasing power to inflation.";
+  if(ok&&vals[0]>=70)insight="This sample mix has a higher equity weight. Equity markets can be volatile and losses can be significant, including over extended periods. Debt and cash weights are lower in this illustration.";
+  else if(ok&&vals[0]<=30)insight="This sample mix has a lower equity weight and a higher debt/cash weight. Debt is not risk-free: credit quality, interest-rate sensitivity and liquidity still matter.";
+  else if(ok)insight="This sample mix spreads weights across equity, debt and cash. Diversification does not eliminate market risk; the underlying holdings and scheme mandates determine actual portfolio risk.";
+  $("allocationInsight").textContent=insight;
+  document.querySelectorAll(".allocation-presets button").forEach(b=>b.classList.toggle("active",presets[b.dataset.allocation]?.every((v,i)=>v===vals[i])));
+ }
+ ["equityAllocation","debtAllocation","cashAllocation"].forEach(id=>$(id)?.addEventListener("input",()=>{update();track("Asset Allocation Lab","weight_changed",{equity:$("equityAllocation").valueAsNumber,debt:$("debtAllocation").valueAsNumber,cash:$("cashAllocation").valueAsNumber});}));
+ document.querySelectorAll(".allocation-presets button").forEach(b=>b.addEventListener("click",()=>{const vals=presets[b.dataset.allocation];if(!vals)return;["equityAllocation","debtAllocation","cashAllocation"].forEach((id,i)=>$(id).value=vals[i]);update();track("Asset Allocation Lab","sample_mix_loaded",{preset:b.dataset.allocation,weights:vals});}));
+ $("downloadAllocation")?.addEventListener("click",()=>{const vals=[$("equityAllocation").valueAsNumber,$("debtAllocation").valueAsNumber,$("cashAllocation").valueAsNumber],sum=vals.reduce((a,b)=>a+b,0);const csv=[["TRUST 360 — Asset allocation illustration"],["Important","Educational sandbox only; not investment advice."],["Allocation total",sum+"%"],["Asset class","Weight"],...names.map((n,i)=>[n,vals[i]+"%"])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"})),a=document.createElement("a");a.href=url;a.download="trust-360-allocation-illustration.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);track("Asset Allocation Lab","summary_downloaded",{total:sum});});
+ update();track("Asset Allocation Lab","initialized",{sample_mix:"balanced"});
+})();
