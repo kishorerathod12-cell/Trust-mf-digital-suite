@@ -9,7 +9,7 @@ function authTab(tab){$('authLogin').hidden=tab!=='login';$('authRegister').hidd
 function enterDashboard(message){authenticated=true;$('loginGate').hidden=true;document.querySelector('.i-header nav').hidden=false;document.querySelector('.i-header-actions').hidden=false;showView('overview');toast(message)}
 $('demoLoginBtn').onclick=()=>{const m=$('demoLoginMobile').value.trim(),em=$('demoLoginEmail').value.trim();if(!/^\d{10}$/.test(m)||!/^\S+@\S+\.\S+$/.test(em)){toast('Use the prefilled demo mobile and email format.');return}demo.mobile=m;demo.email=em;demo.folio=$('demoLoginFolio').value;enterDashboard('Demo login successful. Welcome to your investor dashboard.')};
 $('demoRegisterBtn').onclick=()=>{demo.name=$('regName').value.trim();demo.mobile=$('regMobile').value.trim();demo.email=$('regEmail').value.trim();demo.pan=$('regPan').value.trim().toUpperCase();demo.bank=$('regBank').value;if(!demo.name||!/^\d{10}$/.test(demo.mobile)||!/^\S+@\S+\.\S+$/.test(demo.email)||!/^[A-Z]{5}\d{4}[A-Z]$/.test(demo.pan)){toast('Please use the prefilled sample registration details.');return}demo.folio='NEW-DEMO-1001';enterDashboard('Demo registration complete. Your sample dashboard is ready.')};
-document.querySelector('.i-header nav').hidden=true;document.querySelector('.i-header-actions').hidden=true;
+document.querySelector('.i-header nav').hidden=true;document.querySelector('.i-header-actions').hidden=true;document.querySelectorAll('.transaction-card').forEach((b,i)=>b.dataset.transaction=['Purchase','SIP','Switch','Redemption','Manage SIP','SWP/STP'][i]||'Purchase');
 const stepSets={Purchase:['Folio','Scheme','Amount','Bank & disclosure','Review'],SIP:['Folio','Scheme','SIP details','Bank & disclosure','Review'],Switch:['Source','Destination','Amount','Review'],Redemption:['Folio','Redemption','Bank & review','Confirmation'], 'Manage SIP':['Select SIP','Action','Review'], 'SWP/STP':['Plan','Schedule','Review']};
 function openFlow(type,tx){if(!authenticated){toast('Login first to start a transaction.');return}flowType=type;transactionType=tx;step=0;demo.mode=tx==='SIP'?'SIP':tx; if(tx==='Purchase')demo.mode='One-time';$('flowOverlay').hidden=false;document.body.style.overflow='hidden';renderFlow()}
 function closeFlow(){$('flowOverlay').hidden=true;document.body.style.overflow=''}
@@ -27,7 +27,7 @@ if(step===4)b=review();
 }else if(transactionType==='Switch'){
 if(step===0)b='<h3>Choose source holding</h3>'+select('From scheme','txSource',schemes,demo.sourceScheme)+select('Folio','txFolio',['Folio 4821 · Kishore Rathod','Folio 7390 · Kishore Rathod'],'Folio 4821 · Kishore Rathod');
 if(step===1)b='<h3>Choose destination scheme</h3>'+schemeOptions();
-if(step===2)b='<h3>Switch amount</h3>'+field('Amount to switch (₹)','txAmount','10000','number','min="1"')+select('Switch type',['Full units','Amount'], 'Amount');
+if(step===2)b='<h3>Switch amount</h3>'+field('Amount to switch (₹)','txAmount','10000','number','min="1"')+select('Switch instruction','txSwitchType',['Full units','Amount'],'Amount');
 if(step===3)b=review();
 }else if(transactionType==='Redemption'){
 if(step===0)b='<h3>Select holding to redeem</h3>'+select('Folio / scheme','txSource',['Folio 4821 · Equity Opportunities','Folio 4821 · Short Duration','Folio 7390 · Balanced Advantage'],'Folio 4821 · Equity Opportunities');
@@ -35,12 +35,12 @@ if(step===1)b='<h3>Redemption instruction</h3>'+select('Redeem by',['Amount (₹
 if(step===2)b='<h3>Bank & review</h3>'+select('Registered payout bank','txBank',['HDFC Bank · •••• 6789','ICICI Bank · •••• 4321'],demo.bank)+field('Expected payout account IFSC','txIfsc',demo.ifsc)+review();
 if(step===3)b=review();
 }else if(transactionType==='Manage SIP'){
-if(step===0)b='<h3>Select an active SIP</h3>'+select('SIP instruction',['Equity Opportunities · ₹5,000 / month','Short Duration · ₹5,000 / month','Balanced Advantage · ₹5,000 / month'],'Equity Opportunities · ₹5,000 / month');
-if(step===1)b='<h3>Choose an action</h3>'+select('SIP action',['Modify amount','Change SIP date','Pause SIP','Resume SIP','Cancel SIP'],'Modify amount')+field('Revised amount / date','txAmount','7500','number');
+if(step===0)b='<h3>Select an active SIP</h3>'+select('SIP instruction','txSipSelect',['Equity Opportunities · ₹5,000 / month','Short Duration · ₹5,000 / month','Balanced Advantage · ₹5,000 / month'],'Equity Opportunities · ₹5,000 / month');
+if(step===1)b='<h3>Choose an action</h3>'+select('SIP action','txSipAction',['Modify amount','Change SIP date','Pause SIP','Resume SIP','Cancel SIP'],'Modify amount')+field('Revised amount / date','txAmount','7500','number');
 if(step===2)b=review();
 }else{
-if(step===0)b='<h3>Choose a plan</h3>'+select('Plan type',['Systematic Withdrawal Plan (SWP)','Systematic Transfer Plan (STP)'],'Systematic Withdrawal Plan (SWP)')+select('Source folio',['Folio 4821','Folio 7390'],'Folio 4821');
-if(step===1)b='<h3>Set your schedule</h3>'+field('Amount per instalment (₹)','txAmount','5000','number','min="500"')+select('Frequency',['Monthly','Quarterly'],'Monthly')+select('Start date',['5th of month','10th of month','15th of month'],'5th of month');
+if(step===0)b='<h3>Choose a plan</h3>'+select('Plan type','txPlanType',['Systematic Withdrawal Plan (SWP)','Systematic Transfer Plan (STP)'],'Systematic Withdrawal Plan (SWP)')+select('Source folio','txSourceFolio',['Folio 4821','Folio 7390'],'Folio 4821');
+if(step===1)b='<h3>Set your schedule</h3>'+field('Amount per instalment (₹)','txAmount','5000','number','min="500"')+select('Frequency','txPlanFrequency',['Monthly','Quarterly'],'Monthly')+select('Start date','txStartDate',['5th of month','10th of month','15th of month'],'5th of month');
 if(step===2)b=review();
 }
 $('flowBody').innerHTML=b;$('flowBody').querySelectorAll('[data-scheme-choice]').forEach(btn=>btn.onclick=()=>{chosenScheme=btn.dataset.schemeChoice;demo.scheme=chosenScheme;renderFlow()});}
