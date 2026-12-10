@@ -239,7 +239,7 @@
 .ai-float{background:linear-gradient(145deg,#6548e8 0%,#8658f5 55%,#bd69e9 100%);color:#fff}
 .whatsapp-float{background:linear-gradient(145deg,#20d76a 0%,#08a94e 100%);color:#fff}
 .assistant-icon{position:relative;z-index:2;width:36px;height:36px;display:block;filter:drop-shadow(0 1px 1px #0002)}
-.whatsapp-icon{width:40px;height:40px}
+.whatsapp-icon{width:29px;height:33px;flex:0 0 auto}
 .ai-icon{width:37px;height:37px}
 .assistant-label{position:absolute;right:70px;top:50%;transform:translateY(-50%);white-space:nowrap;border-radius:20px;padding:9px 13px;background:#fff;color:#24364b;font-size:11px;font-weight:800;box-shadow:0 4px 16px #14243a20;opacity:1;pointer-events:none}
 .whatsapp-float .assistant-label{color:#087e3d}
@@ -285,7 +285,7 @@
  .trust-assistants{right:13px;bottom:14px;gap:10px}
  .assistant-float{width:54px;height:54px}
  .assistant-icon{width:33px;height:33px}
- .whatsapp-icon{width:37px;height:37px}
+ .whatsapp-icon{width:27px;height:31px}
  .assistant-label{right:62px;font-size:10px;padding:8px 11px}
  .trust-ai-widget{right:10px;bottom:75px;width:calc(100vw - 20px);height:min(570px,calc(100vh - 100px))}
 }
