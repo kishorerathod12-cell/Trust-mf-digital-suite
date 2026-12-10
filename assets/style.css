@@ -192,3 +192,18 @@
 .corp-hero .hero-copy h1{font-size:clamp(42px,4.2vw,58px);line-height:1.04;letter-spacing:-.035em;max-width:560px}
 .corp-hero .hero-copy h1 em{display:block}
 @media(max-width:760px){.corp-hero .hero-copy h1{font-size:clamp(36px,8vw,48px);line-height:1.06;max-width:520px}}
+
+/* TRUST 360 navigation and quick-access improvements */
+.corp-links .nav-direct{display:flex;align-items:center;padding:13px 0;color:#33475b;font-size:11px;font-weight:700;white-space:nowrap;position:relative}
+.corp-links .nav-direct:after{content:"";position:absolute;bottom:5px;left:0;right:100%;height:2px;background:var(--gold);transition:right .2s}
+.corp-links .nav-direct:hover:after{right:0}
+.corp-actions .header-kyc{padding:12px 14px;border-color:#a5802c;color:#8a6826;font-size:10px;white-space:nowrap}
+.quick-actions{background:#f4f1e9;border-bottom:1px solid #e8e0d1}
+.quick-actions-in{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;gap:0}
+.quick-label{display:flex;align-items:center;padding:18px 20px 18px 0;color:#9a793d;font-size:9px;letter-spacing:1.6px;font-weight:700}
+.quick-actions-in>a{padding:16px 18px;border-left:1px solid #e4ddcf;display:flex;flex-direction:column;gap:5px;transition:background .2s}
+.quick-actions-in>a:hover{background:#fff}
+.quick-actions-in>a b{font-size:11px;color:#18324d}
+.quick-actions-in>a small{font-size:9px;color:#788594}
+@media(max-width:1050px){.corp-nav-in{gap:14px}.corp-links{gap:12px}.corp-links summary,.corp-links .nav-direct{font-size:10px}.corp-actions{gap:8px}.corp-actions .btn{padding:11px 10px;font-size:10px}}
+@media(max-width:760px){.quick-actions-in{grid-template-columns:1fr 1fr}.quick-label{grid-column:1/-1;padding:13px 0 6px}.quick-actions-in>a{padding:13px 10px;border-top:1px solid #e4ddcf}.quick-actions-in>a:nth-of-type(odd){border-left:0}.corp-actions .header-kyc{display:none}}
