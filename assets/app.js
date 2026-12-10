@@ -428,3 +428,64 @@ $("downloadPlan")?.addEventListener("click",()=>{
  else if(today<=close)el.textContent="NFO OPEN · CLOSES 15 DECEMBER 2026";
  else el.textContent="NFO CLOSED · OFFER PERIOD 01–15 DECEMBER 2026";
 })();
+
+
+/* TRUST 360: site-wide search and investor assistant prototype */
+(function(){
+ const $=id=>document.getElementById(id);
+ const toggle=$("headerSearchToggle"),panel=$("headerSearchPanel"),input=$("siteSearchInput"),results=$("siteSearchResults"),clear=$("siteSearchClear");
+ if(toggle&&panel&&input&&results){
+  const index=[
+   ["Complete KYC","KYC","kyc/","Complete KYC, new investor KYC, KYC status, update KYC"],
+   ["KYC status & modification","KYC","kyc/","check KYC status modify update PAN CVL KRA CAMS KFin"],
+   ["SIP calculator","Calculator","#planning-suite","SIP monthly investment calculator estimate"],
+   ["Lumpsum calculator","Calculator","#planning-suite","one time investment lumpsum calculator"],
+   ["Step-up SIP calculator","Calculator","#planning-suite","increase SIP annually step up"],
+   ["Retirement & goal planners","Planning","#planning-suite","retirement education home goal future corpus"],
+   ["Goal Studio","Planning","#goal-studio","financial goal inflation future amount"],
+   ["Explore TRUST schemes","Schemes","#fund-explorer","fund explorer equity debt hybrid scheme"],
+   ["Compare schemes","Schemes","#scheme-lab","scheme comparison compare funds"],
+   ["Asset allocation lab","Planning","#allocation-lab","portfolio allocation equity debt mix"],
+   ["Risk perspective","Learning","#risk-check","risk profile riskometer understand volatility"],
+   ["Learning Academy","Learning","#learn","learn mutual funds beginner guide"],
+   ["Investor glossary & FAQs","Learning","#glossary","definitions terminology FAQs mutual fund"],
+   ["Purchase, SIP, redemption & switch","Transactions","services/#transactions","invest transact purchase redeem switch"],
+   ["Change bank mandate","Service request","services/#nct","bank account change mandate NCT"],
+   ["Nomination update","Service request","services/#nct","nominee nomination add change"],
+   ["Update PAN, mobile, email or address","Service request","services/#nct","PAN mobile email address update"],
+   ["Statements & tax documents","Documents","services/#documents","account statement capital gains tax"],
+   ["NAV, factsheets & disclosures","Documents","services/#documents","NAV portfolio factsheet scheme documents"],
+   ["Investor support & grievance","Support","services/#help","contact complaint grievance support"],
+   ["TRUST Balanced Advantage Fund NFO","NFO","#nfo-centre","new fund offer NFO balanced advantage"]
+  ];
+  function score(item,q){const words=q.toLowerCase().split(/\s+/).filter(Boolean);const hay=(item[0]+" "+item[1]+" "+item[3]).toLowerCase();return words.reduce((s,w)=>s+(hay.includes(w)?(item[0].toLowerCase().includes(w)?4:2):0),0);}
+  function render(q){results.innerHTML="";if(!q.trim()){results.innerHTML='<p class="site-search-empty">Popular: Complete KYC · SIP calculator · Change bank details · Download statement</p>';return;}
+   const found=index.map(x=>({x,s:score(x,q)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,7);
+   if(!found.length){results.innerHTML='<p class="site-search-empty">No exact match. Try “KYC”, “SIP”, “nomination” or “statement”, or ask the TRUST Assistant.</p><button type="button" class="search-ask-ai" id="searchAskAI">Ask TRUST Assistant ↗</button>'; $("searchAskAI")?.addEventListener("click",()=>{panel.hidden=true;toggle.setAttribute("aria-expanded","false");$("trustAIButton")?.click();});return;}
+   found.forEach(({x})=>{const a=document.createElement("a");a.className="site-search-result";a.href=x[2];a.innerHTML='<span><b></b><small></small></span><i aria-hidden="true">↗</i>';a.querySelector("b").textContent=x[0];a.querySelector("small").textContent=x[1];a.setAttribute("role","option");a.addEventListener("click",()=>{panel.hidden=true;toggle.setAttribute("aria-expanded","false");});results.appendChild(a);});
+  }
+  toggle.addEventListener("click",()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));if(open){input.focus();render(input.value);}});
+  input.addEventListener("input",()=>render(input.value));
+  clear.addEventListener("click",()=>{input.value="";render("");input.focus();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.focus();}});
+  document.addEventListener("click",e=>{if(!e.target.closest("#headerSearch")){panel.hidden=true;toggle.setAttribute("aria-expanded","false");}});
+ }
+ const ai=$("trustAIButton"),widget=$("trustAIWidget"),close=$("trustAIClose"),messages=$("trustAIMessages"),form=$("trustAIForm"),field=$("trustAIInput"),lead=$("trustAILead");
+ if(!ai||!widget||!messages)return;
+ function add(text,who){const el=document.createElement("div");el.className="trust-ai-message "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
+ function answer(q){const s=q.toLowerCase();let reply="I can help you navigate TRUST’s website. Try searching for a specific scheme, calculator, document or investor service. For account-specific help, please use the secure Investor Portal or official support channel.";
+  if(/callback|contact me|speak|call me|representative|human/.test(s)){lead.hidden=false;reply="Certainly. You can leave a callback request below. This is a demonstration form only; it does not send your details anywhere.";}
+  else if(/kyc/.test(s)){reply="For KYC status or modification guidance, visit the TRUST KYC Centre. You can review the available KRA routes and official guidance there.";add(reply,"bot");add("Open KYC Centre ↗","link");const a=document.createElement("a");a.href="kyc/";a.textContent="Open KYC Centre";a.className="trust-ai-action";messages.appendChild(a);return;}
+  else if(/sip|calculator|retirement|goal/.test(s)){reply="You can explore SIP, lumpsum, step-up SIP and goal-planning illustrations in the TRUST planning suite. These are educational calculations, not return forecasts or recommendations.";const a=document.createElement("a");a.href="#planning-suite";a.textContent="Explore calculators";a.className="trust-ai-action";messages.appendChild(a);}
+  else if(/bank|nominee|nomination|address|mobile|email|pan|service request/.test(s)){reply="The Investor Services hub lists non-financial transaction (NCT) requests such as bank mandate, nomination and contact-detail updates. Availability and submission routes vary by request.";const a=document.createElement("a");a.href="services/#nct";a.textContent="View investor service requests";a.className="trust-ai-action";messages.appendChild(a);}
+  else if(/statement|nav|factsheet|document|portfolio/.test(s)){reply="Statements, NAVs, factsheets and scheme disclosures are grouped in the Investor Services hub. For personal account statements, use the secure Investor Portal.";const a=document.createElement("a");a.href="services/#documents";a.textContent="Find documents & statements";a.className="trust-ai-action";messages.appendChild(a);}
+  else if(/invest|purchase|redeem|switch|transaction/.test(s)){reply="For transactions, continue through the secure Investor Portal. This public website prototype does not process investments or collect account credentials.";const a=document.createElement("a");a.href="investor/";a.textContent="Open Investor Portal";a.className="trust-ai-action";messages.appendChild(a);}
+  add(reply,"bot");
+ }
+ ai.addEventListener("click",()=>{widget.hidden=!widget.hidden;ai.setAttribute("aria-expanded",String(!widget.hidden));if(!widget.hidden)field.focus();});
+ close.addEventListener("click",()=>{widget.hidden=true;ai.setAttribute("aria-expanded","false");ai.focus();});
+ form.addEventListener("submit",e=>{e.preventDefault();const q=field.value.trim();if(!q)return;add(q,"user");field.value="";answer(q);});
+ $("trustAIPrompts")?.addEventListener("click",e=>{const b=e.target.closest("[data-ai-prompt]");if(!b)return;add(b.dataset.aiPrompt,"user");answer(b.dataset.aiPrompt);});
+ $("trustLeadForm")?.addEventListener("submit",e=>{e.preventDefault();lead.innerHTML='<b>Thank you for your interest.</b><p>This is a prototype only. Your details have not been sent or stored. A production callback workflow requires an approved secure CRM integration and privacy notice.</p>';});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!widget.hidden){widget.hidden=true;ai.setAttribute("aria-expanded","false");ai.focus();}});
+})();
