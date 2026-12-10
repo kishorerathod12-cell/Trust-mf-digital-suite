@@ -144,3 +144,22 @@
  .nav-mega-links>a{padding:11px 9px}
 }
 @media(max-width:420px){.nav-mega-links{grid-template-columns:1fr}.corp-brand .trust-logo{width:190px}}
+
+/* Investor entry pathways: turn homepage discovery into clear next steps */
+.investor-entry{background:#f7f5ef;border-top:1px solid #ece6d9;border-bottom:1px solid #ece6d9}
+.entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.entry-card{background:#fff;border:1px solid #e8e1d4;padding:26px;min-height:275px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,box-shadow .2s,border-color .2s}
+.entry-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #14243a12;border-color:#c9b27c}
+.entry-featured{background:#14243a;color:#fff;border-color:#14243a}
+.entry-number{font-size:8px;letter-spacing:1.2px;font-weight:700;color:#9a7c3e}
+.entry-featured .entry-number{color:#dfc98f}
+.entry-icon{width:42px;height:42px;border:1px solid #d9c99f;color:#a5802c;display:grid;place-items:center;font-size:21px;margin:22px 0 14px}
+.entry-featured .entry-icon{border-color:#7e704f;color:#e0c98e}
+.entry-card h3{font:600 21px/1.25 'Playfair Display',serif;color:#192f46;margin:0 0 10px}
+.entry-featured h3{color:#fff}
+.entry-card p{font-size:11px;line-height:1.75;color:#718091;margin:0 0 22px}
+.entry-featured p{color:#d1d9e2}
+.entry-link{margin-top:auto;color:#98773b;font-size:10px;font-weight:700;display:flex;gap:12px;align-items:center}
+.entry-featured .entry-link{color:#e2ca8d}
+.entry-disclaimer{font-size:8px;line-height:1.7;color:#7b8793;margin:18px 0 0}
+@media(max-width:760px){.entry-grid{grid-template-columns:1fr}.entry-card{min-height:220px;padding:22px}.entry-icon{margin:14px 0 12px}}
