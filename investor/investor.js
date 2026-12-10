@@ -115,6 +115,8 @@ document.querySelectorAll('a[data-view-link]').forEach(link=>{
 document.querySelectorAll('button[data-view]').forEach(button=>{
  button.onclick=e=>{e.preventDefault();e.stopPropagation();showView(button.dataset.view);};
 });
+// Bind every transaction launcher directly so Invest / Start investment always opens the guided journey.
+document.querySelectorAll('[data-open-flow]').forEach(button=>{button.setAttribute('type','button');button.onclick=e=>{e.preventDefault();e.stopPropagation();if(button.dataset.scheme)chosenScheme=button.dataset.scheme;openFlow(button.dataset.openFlow||'existing',button.dataset.transaction||'Choose');};});
 document.querySelectorAll('.transaction-card').forEach((b,i)=>{b.dataset.openFlow='existing';b.dataset.transaction=['Purchase','SIP','Switch','Redemption','Manage SIP','SWP/STP'][i]||'Purchase'});
 document.querySelectorAll('[data-scheme]').forEach(btn=>{if(btn.dataset.openFlow)return;btn.addEventListener('click',()=>{const d=$('detail-'+btn.dataset.scheme);if(d)d.hidden=!d.hidden})});
 $('folioFilter')?.addEventListener('change',e=>{document.querySelectorAll('.detail-holding').forEach((b,i)=>{const f=i===2?'7390':'4821';b.hidden=e.target.value!=='all'&&e.target.value!==f;const d=$('detail-'+b.dataset.scheme);if(d)d.hidden=true})});
