@@ -108,6 +108,19 @@ document.addEventListener('click',e=>{
  const flow=e.target.closest('[data-open-flow]');if(flow){e.preventDefault();if(flow.dataset.scheme)chosenScheme=flow.dataset.scheme;openFlow(flow.dataset.openFlow,flow.dataset.transaction||'Purchase');return}
  const nav=e.target.closest('[data-view]');if(nav&&nav.tagName==='BUTTON'){e.preventDefault();showView(nav.dataset.view);return}
 });
+// Reliable primary navigation: handle nav links and in-page view buttons in capture phase.
+document.addEventListener('click',e=>{
+ const navLink=e.target.closest('[data-view-link]');
+ if(navLink){e.preventDefault();e.stopImmediatePropagation();showView(navLink.dataset.viewLink);return}
+ const viewButton=e.target.closest('button[data-view]');
+ if(viewButton){e.preventDefault();e.stopImmediatePropagation();showView(viewButton.dataset.view);return}
+},true);
+document.querySelectorAll('[data-view-link]').forEach(link=>{
+ link.addEventListener('click',e=>{e.preventDefault();showView(link.dataset.viewLink)});
+});
+document.querySelectorAll('button[data-view]').forEach(button=>{
+ button.addEventListener('click',e=>{e.preventDefault();showView(button.dataset.view)});
+});
 document.querySelectorAll('.transaction-card').forEach((b,i)=>{b.dataset.openFlow='existing';b.dataset.transaction=['Purchase','SIP','Switch','Redemption','Manage SIP','SWP/STP'][i]||'Purchase'});
 document.querySelectorAll('[data-scheme]').forEach(btn=>{if(btn.dataset.openFlow)return;btn.addEventListener('click',()=>{const d=$('detail-'+btn.dataset.scheme);if(d)d.hidden=!d.hidden})});
 $('folioFilter')?.addEventListener('change',e=>{document.querySelectorAll('.detail-holding').forEach((b,i)=>{const f=i===2?'7390':'4821';b.hidden=e.target.value!=='all'&&e.target.value!==f;const d=$('detail-'+b.dataset.scheme);if(d)d.hidden=true})});
