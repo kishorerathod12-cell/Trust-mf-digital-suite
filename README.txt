@@ -28,7 +28,7 @@ CALCULATION CONVENTIONS
 - SIP calculations assume beginning-of-month contributions (annuity due).
 - Goal calculations inflate the target by (1 + inflation)^years.
 - Retirement model uses monthly inflation-adjusted withdrawals and constant assumed monthly returns in accumulation and withdrawal phases.
-- SWP model credits monthly assumed growth and deducts a fixed month-end withdrawal.
+- SWP model credits monthly assumed growth and deducts a month-end withdrawal up to the available balance; the final withdrawal may be partial if the corpus is insufficient.
 - STP model credits source/destination monthly assumed growth and transfers the scheduled amount at month-end.
 - CAGR = (ending value / starting value)^(1 / years) - 1.
 - All calculations are simplified mathematical illustrations, not forecasts or promises. Taxes, fees, exit loads, transaction timing and real market volatility are not modelled unless explicitly stated.
