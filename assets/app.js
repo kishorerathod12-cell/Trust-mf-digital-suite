@@ -240,6 +240,7 @@ document.querySelectorAll(".faq-list details").forEach((item,index)=>{
   $("schemeAumChart").innerHTML=visible.map(p=>{const width=p.aumCr/max*100,share=total?p.aumCr/total*100:0;return '<div class="aum-row"><div class="aum-row-head"><span>'+escape(p.name)+'</span><b>₹'+p.aumCr.toFixed(2)+' Cr</b></div><div class="aum-track"><i style="width:'+width.toFixed(2)+'%"></i></div><div class="aum-row-foot">'+share.toFixed(2)+'% of selected AUM</div></div>';}).join("");
  }
  ["schemeSearch","schemeCategory","schemeRisk"].forEach(id=>$(id)?.addEventListener(id==="schemeSearch"?"input":"change",()=>{filterProfiles();track("Scheme Discovery Lab","filters_changed",{category:$("schemeCategory").value,risk:$("schemeRisk").value,query_length:$("schemeSearch").value.length});}));
+ filterProfiles();
  const selected=()=>[...document.querySelectorAll(".compare-check input:checked")].map(x=>x.value);
  function updateShortlist(){const ids=selected();$("compareCount").textContent=ids.length+" of 3 selected";$("compareSchemes").disabled=ids.length<2||ids.length>3;document.querySelectorAll(".compare-check input:not(:checked)").forEach(x=>x.disabled=ids.length>=3);document.querySelectorAll(".compare-check input:checked").forEach(x=>x.disabled=false);}
  document.querySelectorAll(".compare-check input").forEach(x=>x.addEventListener("change",()=>{if(selected().length>3){x.checked=false;return;}updateShortlist();track("Scheme Discovery Lab","profile_shortlisted",{profile:x.value,selected_count:selected().length});}));
