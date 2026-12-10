@@ -5,7 +5,7 @@ let authenticated=false,step=0,flowType='existing',transactionType='Purchase',ch
 const schemes=['TRUSTMF Equity Opportunities Fund','TRUSTMF Short Duration Fund','TRUSTMF Balanced Advantage Fund'];
 const demo={name:'Kishore Rathod',mobile:'9876543210',email:'kishore.demo@example.com',pan:'ABCDE1234F',folio:'4821',bank:'HDFC Bank · •••• 6789',ifsc:'HDFC0001234',address:'Banjara Hills, Hyderabad',nominee:'Ananya Rathod',amount:'5000',frequency:'Monthly',day:'5',sourceScheme:schemes[0],destinationScheme:schemes[1],disclosure:true};
 const stepSets={Choose:['Choose your path'],ZBF:['Investor details','KYC & bank','Nominee','Review'],Purchase:['Folio','Scheme','Amount','Payment details','Review'],SIP:['Folio','Scheme','SIP setup','Mandate & disclosure','Review'],Switch:['Source holding','Destination','Amount','Review'],Redemption:['Holding','Redemption details','Payout bank','Review'], 'Manage SIP':['Select SIP','Choose action','Review'], 'SWP/STP':['Plan details','Schedule','Review']};
-function showView(name){if(!authenticated){toast('Please login or register first.');return}const target=document.querySelector('.view[data-view="'+name+'"]');if(!target){toast('This section is not available.');return}document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v===target));document.querySelectorAll('[data-view-link]').forEach(a=>a.classList.toggle('active',a.dataset.viewLink===name));window.scrollTo({top:0,behavior:'smooth'});}
+function showView(name){if(!authenticated){toast('Please login or register first.');return}const target=document.getElementById('view-'+name);if(!target){toast('This section is not available: '+name);return}document.querySelectorAll('main .view').forEach(v=>{const active=v===target;v.classList.toggle('active',active);v.style.display=active?'block':'none';v.setAttribute('aria-hidden',active?'false':'true')});document.querySelectorAll('[data-view-link]').forEach(a=>{const active=a.dataset.viewLink===name;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});try{history.replaceState(null,'','#'+name)}catch(e){}window.scrollTo({top:0,behavior:'auto'});}
 function authTab(tab){$('authLogin').hidden=tab!=='login';$('authRegister').hidden=tab!=='register';document.querySelectorAll('[data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));$('authHeading').textContent=tab==='login'?'Welcome back':'Create your demo account';$('authSubheading').textContent=tab==='login'?'Use the prefilled demo details to enter the investor workspace.':'Your sample profile is prefilled so you can explore onboarding quickly.'}
 function enterDashboard(isNew,msg){authenticated=true;$('loginGate').hidden=true;document.querySelector('.i-header nav').hidden=false;document.querySelector('.i-header-actions').hidden=false;$('newInvestorWelcome').hidden=!isNew;$('existingInvestorDashboard').hidden=isNew;$('existingInvestCta').hidden=isNew;showView('overview');toast(msg)}
 $('demoLoginBtn').onclick=()=>{const m=$('demoLoginMobile').value.trim(),em=$('demoLoginEmail').value.trim();if(!/^\d{10}$/.test(m)||!/^\S+@\S+\.\S+$/.test(em)){toast('Enter a valid demo mobile number and email.');return}demo.mobile=m;demo.email=em;demo.folio='4821';enterDashboard(false,'Demo login successful. Welcome back.');};
@@ -108,18 +108,12 @@ document.addEventListener('click',e=>{
  const flow=e.target.closest('[data-open-flow]');if(flow){e.preventDefault();if(flow.dataset.scheme)chosenScheme=flow.dataset.scheme;openFlow(flow.dataset.openFlow,flow.dataset.transaction||'Purchase');return}
  const nav=e.target.closest('[data-view]');if(nav&&nav.tagName==='BUTTON'){e.preventDefault();showView(nav.dataset.view);return}
 });
-// Reliable primary navigation: handle nav links and in-page view buttons in capture phase.
-document.addEventListener('click',e=>{
- const navLink=e.target.closest('[data-view-link]');
- if(navLink){e.preventDefault();e.stopImmediatePropagation();showView(navLink.dataset.viewLink);return}
- const viewButton=e.target.closest('button[data-view]');
- if(viewButton){e.preventDefault();e.stopImmediatePropagation();showView(viewButton.dataset.view);return}
-},true);
-document.querySelectorAll('[data-view-link]').forEach(link=>{
- link.addEventListener('click',e=>{e.preventDefault();showView(link.dataset.viewLink)});
+// Bind each navigation control directly; keep delegation as a fallback for dynamically rendered controls.
+document.querySelectorAll('a[data-view-link]').forEach(link=>{
+ link.onclick=e=>{e.preventDefault();e.stopPropagation();showView(link.dataset.viewLink);};
 });
 document.querySelectorAll('button[data-view]').forEach(button=>{
- button.addEventListener('click',e=>{e.preventDefault();showView(button.dataset.view)});
+ button.onclick=e=>{e.preventDefault();e.stopPropagation();showView(button.dataset.view);};
 });
 document.querySelectorAll('.transaction-card').forEach((b,i)=>{b.dataset.openFlow='existing';b.dataset.transaction=['Purchase','SIP','Switch','Redemption','Manage SIP','SWP/STP'][i]||'Purchase'});
 document.querySelectorAll('[data-scheme]').forEach(btn=>{if(btn.dataset.openFlow)return;btn.addEventListener('click',()=>{const d=$('detail-'+btn.dataset.scheme);if(d)d.hidden=!d.hidden})});
