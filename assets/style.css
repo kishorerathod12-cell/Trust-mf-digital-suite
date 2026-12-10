@@ -81,3 +81,9 @@
 @media(max-width:900px){.glossary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.glossary-controls{align-items:stretch;flex-direction:column}.glossary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.glossary-grid{grid-template-columns:1fr}}
+
+
+/* Accessibility refinements: keyboard focus, skip navigation and reduced motion */
+.skip-link{position:fixed;top:10px;left:10px;z-index:1000;padding:12px 16px;background:#fff;color:#102b47;border:2px solid #b99754;transform:translateY(-160%);transition:transform .18s ease;font-size:12px;font-weight:700;box-shadow:0 5px 18px #071b3630}.skip-link:focus{transform:translateY(0)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #b99754;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
