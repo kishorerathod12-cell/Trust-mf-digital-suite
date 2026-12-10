@@ -208,7 +208,7 @@ document.querySelectorAll(".faq-list details").forEach((item,index)=>{
 });
 
 
-/* TRUST 360 — Scheme Discovery Lab and advanced planning calculators */
+/* TRUST 360 — Scheme Explorer and advanced planning calculators */
 (function(){
  const $=id=>document.getElementById(id);
  const track=(feature,action,details={})=>window.TRUSTExperienceLog?.track(feature,action,details);
@@ -239,14 +239,14 @@ document.querySelectorAll(".faq-list details").forEach((item,index)=>{
   $("schemeAumTotal").textContent="₹"+total.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+" Cr";
   $("schemeAumChart").innerHTML=visible.map(p=>{const width=p.aumCr/max*100,share=total?p.aumCr/total*100:0;return '<div class="aum-row"><div class="aum-row-head"><span>'+escape(p.name)+'</span><b>₹'+p.aumCr.toFixed(2)+' Cr</b></div><div class="aum-track"><i style="width:'+width.toFixed(2)+'%"></i></div><div class="aum-row-foot">'+share.toFixed(2)+'% of selected AUM</div></div>';}).join("");
  }
- ["schemeSearch","schemeCategory","schemeRisk"].forEach(id=>$(id)?.addEventListener(id==="schemeSearch"?"input":"change",()=>{filterProfiles();track("Scheme Discovery Lab","filters_changed",{category:$("schemeCategory").value,risk:$("schemeRisk").value,query_length:$("schemeSearch").value.length});}));
+ ["schemeSearch","schemeCategory","schemeRisk"].forEach(id=>$(id)?.addEventListener(id==="schemeSearch"?"input":"change",()=>{filterProfiles();track("Scheme Explorer","filters_changed",{category:$("schemeCategory").value,risk:$("schemeRisk").value,query_length:$("schemeSearch").value.length});}));
  filterProfiles();
  const selected=()=>[...document.querySelectorAll(".compare-check input:checked")].map(x=>x.value);
  function updateShortlist(){const ids=selected();$("compareCount").textContent=ids.length+" of 3 selected";$("compareSchemes").disabled=ids.length<2||ids.length>3;document.querySelectorAll(".compare-check input:not(:checked)").forEach(x=>x.disabled=ids.length>=3);document.querySelectorAll(".compare-check input:checked").forEach(x=>x.disabled=false);}
- document.querySelectorAll(".compare-check input").forEach(x=>x.addEventListener("change",()=>{if(selected().length>3){x.checked=false;return;}updateShortlist();track("Scheme Discovery Lab","profile_shortlisted",{profile:x.value,selected_count:selected().length});}));
- $("clearSchemes")?.addEventListener("click",()=>{document.querySelectorAll(".compare-check input").forEach(x=>{x.checked=false;x.disabled=false;});$("comparePanel").hidden=true;updateShortlist();track("Scheme Discovery Lab","shortlist_cleared");});
- $("compareSchemes")?.addEventListener("click",()=>{const ids=selected();if(ids.length<2||ids.length>3)return;const rows=[["Scheme",...ids.map(x=>profiles[x].name)],["Category",...ids.map(x=>profiles[x].category)],["Scheme riskometer",...ids.map(x=>profiles[x].risk)],["Direct Plan · Growth NAV · 03 Dec 2026",...ids.map(x=>profiles[x].directNav)],["Regular Plan · Growth NAV · 03 Dec 2026",...ids.map(x=>profiles[x].regularNav)],["AUM · 31 Oct 2026",...ids.map(x=>profiles[x].aum)],["Minimum investment",...ids.map(x=>profiles[x].min)],["Scheme objective summary",...ids.map(x=>profiles[x].objective)],["Official source",...ids.map(x=>"TRUST official product and NAV pages")]];$("compareTable").innerHTML=rows.map((r,i)=>"<tr>"+r.map((v,j)=>j===0?"<td>"+escape(v)+"</td>":i===0?"<th>"+escape(v)+"</th>":"<td>"+escape(v)+"</td>").join("")+"</tr>").join("");$("comparePanel").hidden=false;$("comparePanel").scrollIntoView({behavior:"smooth",block:"nearest"});track("Scheme Discovery Lab","comparison_opened",{profiles:ids});});
- $("closeCompare")?.addEventListener("click",()=>{$("comparePanel").hidden=true;track("Scheme Discovery Lab","comparison_closed");});
+ document.querySelectorAll(".compare-check input").forEach(x=>x.addEventListener("change",()=>{if(selected().length>3){x.checked=false;return;}updateShortlist();track("Scheme Explorer","profile_shortlisted",{profile:x.value,selected_count:selected().length});}));
+ $("clearSchemes")?.addEventListener("click",()=>{document.querySelectorAll(".compare-check input").forEach(x=>{x.checked=false;x.disabled=false;});$("comparePanel").hidden=true;updateShortlist();track("Scheme Explorer","shortlist_cleared");});
+ $("compareSchemes")?.addEventListener("click",()=>{const ids=selected();if(ids.length<2||ids.length>3)return;const rows=[["Scheme",...ids.map(x=>profiles[x].name)],["Category",...ids.map(x=>profiles[x].category)],["Scheme riskometer",...ids.map(x=>profiles[x].risk)],["Direct Plan · Growth NAV · 03 Dec 2026",...ids.map(x=>profiles[x].directNav)],["Regular Plan · Growth NAV · 03 Dec 2026",...ids.map(x=>profiles[x].regularNav)],["AUM · 31 Oct 2026",...ids.map(x=>profiles[x].aum)],["Minimum investment",...ids.map(x=>profiles[x].min)],["Scheme objective summary",...ids.map(x=>profiles[x].objective)],["Official source",...ids.map(x=>"TRUST official product and NAV pages")]];$("compareTable").innerHTML=rows.map((r,i)=>"<tr>"+r.map((v,j)=>j===0?"<td>"+escape(v)+"</td>":i===0?"<th>"+escape(v)+"</th>":"<td>"+escape(v)+"</td>").join("")+"</tr>").join("");$("comparePanel").hidden=false;$("comparePanel").scrollIntoView({behavior:"smooth",block:"nearest"});track("Scheme Explorer","comparison_opened",{profiles:ids});});
+ $("closeCompare")?.addEventListener("click",()=>{$("comparePanel").hidden=true;track("Scheme Explorer","comparison_closed");});
  updateShortlist();
 
  const definitions={
