@@ -1,47 +1,48 @@
-TRUST MF DIGITAL EXPERIENCE SUITE — CONCEPT PROTOTYPE
+TRUST MF DIGITAL EXPERIENCE SUITE — CORPORATE WEBSITE EXPERIENCE
 
-Included experiences (single deployable project with four dedicated paths):
-- /                         Corporate website
-- /investor/                Investor portal concept
-- /distributor/             Distributor portal concept
-- /whatsapp/                WhatsApp journey simulator
+Repository: https://github.com/kishorerathod12-cell/Trust-mf-digital-suite
+Published prototype: https://kishorerathod12-cell.github.io/Trust-mf-digital-suite/
 
-Local preview:
-Run a static web server from this folder, then open:
-http://localhost:8000/
-http://localhost:8000/investor/
-http://localhost:8000/distributor/
-http://localhost:8000/whatsapp/
+CORPORATE WEBSITE FEATURES
+- Premium TRUST 360 visual system: navy, gold, refined typography and responsive layouts.
+- Discovery-led homepage, goal-first messaging and guided calls to action.
+- Current NFO spotlight for TRUSTMF Balanced Advantage Fund, using official offer details checked on 10 December 2026. NFO period 1–15 December 2026; minimum investment ₹1,000; scheme riskometer Very High; benchmark CRISIL Hybrid 50+50 – Moderate Index; 1% exit load for redemption/switch-out within 180 days, nil thereafter. The official offer page is linked. This time-sensitive section must be refreshed after the offer period and whenever official terms change.
+- TRUST investment philosophy section: Terminal Value Investing, with Leadership, Intangibles and Megatrends.
+- Goal Studio with life-goal selector, inflation-adjusted future goal value and illustrative SIP calculation.
+- Guided investor starting-point journey: three-step education pathway based on investor stage, time horizon and comfort with market fluctuations. Not a risk assessment or recommendation.
+- Fund category explorer with filters and search.
+- Scheme Discovery Lab with six fictional sample profiles, category/risk filters, shortlist and side-by-side comparison. Profiles are explicitly labelled as fictional; no actual scheme names, NAV, returns, AUM, TER or riskometer values are fabricated.
+- Asset Allocation Playground with editable equity/debt/cash weights, sample presets, 100% validation, explanatory context and CSV export.
+- Four basic calculators: SIP, lumpsum, step-up SIP and inflation impact.
+- Six advanced planning tools: Goal SIP, retirement corpus planner, SWP simulator, STP simulator, education planner and CAGR calculator.
+- Dynamic projection chart and CSV download for planning assumptions/results.
+- Educational risk-perspective questionnaire (not a validated risk profiler).
+- Learning Academy, insight previews, investor FAQs and disclosure navigation.
+- Investor support centre with official TRUST contact links and grievance escalation guidance.
+- Experience Diagnostics: browser-console and on-page feature/action logging. Logs contain interaction metadata only; no PAN, folio, account, phone, email or investor portfolio data is collected.
 
-Deployment:
-Deploy the folder to a static host (e.g. Vercel, Netlify, GitHub Pages with routing support).
-Suggested eventual branded hostnames:
-www.trustmf.com
-investor.trustmf.com
-partners.trustmf.com
-whatsapp.trustmf.com
+CALCULATION CONVENTIONS
+- Effective monthly rate is calculated as (1 + annual rate)^(1/12) - 1.
+- SIP calculations assume beginning-of-month contributions (annuity due).
+- Goal calculations inflate the target by (1 + inflation)^years.
+- Retirement model uses monthly inflation-adjusted withdrawals and constant assumed monthly returns in accumulation and withdrawal phases.
+- SWP model credits monthly assumed growth and deducts a fixed month-end withdrawal.
+- STP model credits source/destination monthly assumed growth and transfers the scheduled amount at month-end.
+- CAGR = (ending value / starting value)^(1 / years) - 1.
+- All calculations are simplified mathematical illustrations, not forecasts or promises. Taxes, fees, exit loads, transaction timing and real market volatility are not modelled unless explicitly stated.
 
-Important:
-These are prototype paths, not live production domains. The subdomains require TRUST domain/DNS ownership and approval. Investor and distributor portals use fictional sample data. No authentication, KFin/RTA, payment, KYC, CRM, messaging or transaction APIs are connected. WhatsApp preview is simulated only. All scheme data, disclosures, regulatory text, logos and production content must be validated by TRUST Compliance/Legal and brand owners before launch.
+OTHER EXPERIENCES
+- /investor/ — investor portal concept using fictional sample data.
+- /distributor/ — distributor portal concept using fictional sample data.
+- /whatsapp/ — WhatsApp journey simulator; no WhatsApp Business connection.
 
-Brand direction:
-TRUST navy, gold and white; Clear • Credible • Consistent. The logo mark is a typographic placeholder and must be replaced with the approved official logo asset.
+DEPLOYMENT
+GitHub Pages source: main branch, repository root.
+Latest deployment should be checked in GitHub Actions:
+https://github.com/kishorerathod12-cell/Trust-mf-digital-suite/actions
 
-
-CORPORATE WEBSITE — EXPERIENCE VERSION 2
-The root homepage now includes:
-- TRUST Goal Studio with selectable life goals, inflation-adjusted future goal value and illustrative SIP estimate.
-- Fund category explorer with category filters and search (educational category-level descriptions; no live scheme data).
-- Interactive SIP, lumpsum, step-up SIP and inflation calculators.
-- Four-question educational risk-perspective questionnaire (not a validated risk profiler and does not recommend schemes).
-- TRUST Learning Academy lesson previews.
-- Insights / editorial preview cards.
-- Investor information and disclosure centre navigation placeholders.
-- Responsive mobile navigation and a privacy-conscious Experience Diagnostics panel.
-- Structured browser-console interaction logs via window.TRUSTExperienceLog and an on-page diagnostics panel. Logs contain feature/action metadata only; no name, PAN, folio, phone, email or financial account data is collected.
-
-Prototype safeguards:
-- No live NAV, AUM, scheme returns, TER, scheme list or riskometer values are represented.
-- Calculations use explicit hypothetical assumptions and must not be interpreted as promised or expected returns.
-- All official content, legal disclosures, accessibility review, analytics consent, brand assets and production integrations require TRUST approval.
-- The public GitHub repository exposes prototype source code. Never add API keys, credentials, investor data or confidential internal material.
+IMPORTANT PRODUCTION GAPS
+- No live scheme master, NAV, performance, AUM, TER, portfolio, riskometer, NFO CMS or disclosure feed is connected.
+- No KFin/RTA, KYC, payment, investor authentication, CRM, email/SMS, chatbot or WhatsApp Business API is connected.
+- Official content, current offer details, regulatory disclosures, accessibility (WCAG), privacy/consent, analytics governance, security, legal/compliance and brand approvals are required before production.
+- Public GitHub repository exposes source code. Never add API keys, credentials, real investor data or confidential internal material.
