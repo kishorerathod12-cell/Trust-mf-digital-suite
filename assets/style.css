@@ -163,3 +163,27 @@
 .entry-featured .entry-link{color:#e2ca8d}
 .entry-disclaimer{font-size:8px;line-height:1.7;color:#7b8793;margin:18px 0 0}
 @media(max-width:760px){.entry-grid{grid-template-columns:1fr}.entry-card{min-height:220px;padding:22px}.entry-icon{margin:14px 0 12px}}
+
+
+/* Homepage hero alignment and consistent investor conversion CTAs */
+.hero-copy{max-width:650px}
+.hero-copy h1{max-width:650px}
+.hero-lede{max-width:610px;font-size:15px;line-height:1.65;margin:0}
+.hero-ctas{display:flex;align-items:center;gap:14px;margin-top:27px;flex-wrap:wrap}
+.hero-ctas .btn{min-width:196px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-align:center}
+.hero-proof{margin-top:28px}
+.feature-invest-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:34px;padding:20px 24px;background:#f4f1e9;border:1px solid #e7dfcf}
+.feature-invest-cta>span{font:500 17px 'Playfair Display',serif;color:#14243a}
+.feature-invest-cta .btn{min-width:178px;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+@media(max-width:760px){
+ .hero-layout{grid-template-columns:1fr;gap:24px;padding-top:48px;padding-bottom:35px}
+ .hero-copy h1{font-size:clamp(43px,10vw,62px);line-height:1.04}
+ .hero-lede{max-width:100%;font-size:14px;line-height:1.7}
+ .hero-art{height:330px;transform:scale(.82);transform-origin:top center;margin-bottom:-45px}
+ .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+ .hero-ctas .btn{min-width:0;width:100%;padding:13px 10px;font-size:11px}
+ .hero-proof{margin-top:22px}
+ .feature-invest-cta{align-items:flex-start;flex-direction:column;padding:18px}
+ .feature-invest-cta .btn{width:100%}
+}
+@media(max-width:390px){.hero-ctas{grid-template-columns:1fr}.hero-ctas .btn{min-height:48px}}
