@@ -165,3 +165,9 @@ function renderWA(user){const body=document.getElementById('waBody');if(!body)re
   $("clearLogs")?.addEventListener("click",()=>{logs.length=0;renderLogs();console.info("[TRUST 360] Local interaction log cleared.");});
   trustLog("Corporate Website","experience_initialized",{version:"2.0",mode:"prototype",privacy:"no personal data captured"});
 })();
+
+
+/* FAQ interaction telemetry — content remains plain educational guidance */
+document.querySelectorAll(".faq-list details").forEach((item,index)=>{
+  item.addEventListener("toggle",()=>{if(item.open&&window.TRUSTExperienceLog)window.TRUSTExperienceLog.track("Investor FAQs","answer_expanded",{question:index+1});});
+});
