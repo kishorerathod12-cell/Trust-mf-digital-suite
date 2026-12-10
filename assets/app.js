@@ -171,3 +171,93 @@ function renderWA(user){const body=document.getElementById('waBody');if(!body)re
 document.querySelectorAll(".faq-list details").forEach((item,index)=>{
   item.addEventListener("toggle",()=>{if(item.open&&window.TRUSTExperienceLog)window.TRUSTExperienceLog.track("Investor FAQs","answer_expanded",{question:index+1});});
 });
+
+
+/* TRUST 360 — Scheme Discovery Lab and advanced planning calculators */
+(function(){
+ const $=id=>document.getElementById(id);
+ const track=(feature,action,details={})=>window.TRUSTExperienceLog?.track(feature,action,details);
+ const rupees=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+ const short=n=>{n=Number(n)||0;if(n>=10000000)return "₹"+(n/10000000).toFixed(2)+" Cr";if(n>=100000)return "₹"+(n/100000).toFixed(2)+" L";return rupees(n);};
+ const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const profiles={
+  alpha:{name:"Illustrative Flexi Cap Profile",category:"Equity · Flexi cap style",risk:"Very High*",horizon:"5 years or more",entry:"₹500 / month",style:"Flexible market-cap mix",objective:"Diversified equity exposure across market capitalisations.",notes:"A flexi-cap style can invest across large, mid and small companies, subject to the scheme mandate."},
+  beta:{name:"Illustrative Large Cap Profile",category:"Equity · Large cap style",risk:"Very High*",horizon:"5 years or more",entry:"₹500 / month",style:"Large-company focus",objective:"Equity exposure focused on larger companies.",notes:"Large-company exposure still carries equity-market and valuation risk."},
+  gamma:{name:"Illustrative Mid Cap Profile",category:"Equity · Mid cap style",risk:"Very High*",horizon:"7 years or more",entry:"₹500 / month",style:"Mid-sized companies",objective:"Exposure to medium-sized companies.",notes:"Mid-cap investing can involve higher volatility and liquidity considerations."},
+  delta:{name:"Illustrative Short Duration Profile",category:"Debt · Short duration style",risk:"Moderate*",horizon:"1–3 years (illustrative)",entry:"₹5,000",style:"Short-duration debt",objective:"Debt-oriented exposure with interest-rate and credit risks.",notes:"Debt schemes can carry credit, interest-rate and liquidity risks."},
+  epsilon:{name:"Illustrative Balanced Allocation Profile",category:"Hybrid · Dynamic allocation",risk:"Moderately High*",horizon:"3–5 years (illustrative)",entry:"₹500 / month",style:"Dynamic asset allocation",objective:"A hybrid approach that may vary equity and debt exposure.",notes:"Asset allocation and risk can change according to the scheme mandate and strategy."},
+  zeta:{name:"Illustrative Broad Market Index Profile",category:"Passive · Index style",risk:"Very High*",horizon:"5 years or more",entry:"₹500 / month",style:"Index replication",objective:"Seeks to track a stated index, subject to tracking difference.",notes:"Index funds remain exposed to market risk and may experience tracking difference."}
+ };
+ function filterProfiles(){
+  const q=($("schemeSearch")?.value||"").trim().toLowerCase(),cat=$("schemeCategory")?.value||"all",risk=$("schemeRisk")?.value||"all";let count=0;
+  document.querySelectorAll(".scheme-card").forEach(card=>{const p=profiles[card.dataset.scheme],ok=(cat==="all"||card.dataset.category===cat)&&(risk==="all"||card.dataset.risk===risk)&&(!q||(card.dataset.search+" "+p.name+" "+p.objective).toLowerCase().includes(q));card.hidden=!ok;if(ok)count++;});
+  $("schemeCount").textContent=count+" sample profile"+(count===1?"":"s")+" shown";$("schemeEmpty").hidden=count!==0;
+ }
+ ["schemeSearch","schemeCategory","schemeRisk"].forEach(id=>$(id)?.addEventListener(id==="schemeSearch"?"input":"change",()=>{filterProfiles();track("Scheme Discovery Lab","filters_changed",{category:$("schemeCategory").value,risk:$("schemeRisk").value,query_length:$("schemeSearch").value.length});}));
+ const selected=()=>[...document.querySelectorAll(".compare-check input:checked")].map(x=>x.value);
+ function updateShortlist(){const ids=selected();$("compareCount").textContent=ids.length+" of 3 selected";$("compareSchemes").disabled=ids.length<2||ids.length>3;document.querySelectorAll(".compare-check input:not(:checked)").forEach(x=>x.disabled=ids.length>=3);document.querySelectorAll(".compare-check input:checked").forEach(x=>x.disabled=false);}
+ document.querySelectorAll(".compare-check input").forEach(x=>x.addEventListener("change",()=>{if(selected().length>3){x.checked=false;return;}updateShortlist();track("Scheme Discovery Lab","profile_shortlisted",{profile:x.value,selected_count:selected().length});}));
+ $("clearSchemes")?.addEventListener("click",()=>{document.querySelectorAll(".compare-check input").forEach(x=>{x.checked=false;x.disabled=false;});$("comparePanel").hidden=true;updateShortlist();track("Scheme Discovery Lab","shortlist_cleared");});
+ $("compareSchemes")?.addEventListener("click",()=>{const ids=selected();if(ids.length<2||ids.length>3)return;const rows=[["Profile",...ids.map(x=>profiles[x].name)],["Category / style",...ids.map(x=>profiles[x].category)],["Indicative risk band",...ids.map(x=>profiles[x].risk)],["Illustrative horizon",...ids.map(x=>profiles[x].horizon)],["Sample minimum entry",...ids.map(x=>profiles[x].entry)],["Investment style",...ids.map(x=>profiles[x].style)],["Objective",...ids.map(x=>profiles[x].objective)],["Risk context",...ids.map(x=>profiles[x].notes)]];$("compareTable").innerHTML=rows.map((r,i)=>"<tr>"+r.map((v,j)=>j===0?"<td>"+escape(v)+"</td>":i===0?"<th>"+escape(v)+"</th>":"<td>"+escape(v)+"</td>").join("")+"</tr>").join("");$("comparePanel").hidden=false;$("comparePanel").scrollIntoView({behavior:"smooth",block:"nearest"});track("Scheme Discovery Lab","comparison_opened",{profiles:ids});});
+ $("closeCompare")?.addEventListener("click",()=>{$("comparePanel").hidden=true;track("Scheme Discovery Lab","comparison_closed");});
+ updateShortlist();
+
+ const definitions={
+  goal:{title:"Build towards a future goal",desc:"Estimate the monthly investment required to reach a future value after allowing for inflation.",fields:[["amount","Goal amount today (₹)",5000000,100000,50000000,50000],["years","Time to goal (years)",10,1,35,1],["inflation","Assumed annual inflation (%)",6,0,12,.5],["return","Assumed annual return (%)",10,0,20,.5]],sample:[5000000,10,6,10]},
+  retirement:{title:"Estimate your retirement corpus",desc:"Translate today's monthly expenses into a future retirement income need, then estimate a monthly accumulation amount.",fields:[["expense","Current monthly household expenses (₹)",50000,10000,500000,1000],["years","Years until retirement",20,1,45,1],["duration","Years in retirement",25,5,40,1],["inflation","Assumed annual inflation (%)",6,0,12,.5],["pre","Assumed annual return before retirement (%)",10,0,20,.5],["post","Assumed annual return during retirement (%)",7,0,15,.5]],sample:[50000,20,25,6,10,7]},
+  swp:{title:"Model a Systematic Withdrawal Plan",desc:"See how a starting corpus may respond to regular withdrawals under a simplified monthly return assumption.",fields:[["corpus","Starting corpus (₹)",5000000,100000,50000000,50000],["withdrawal","Monthly withdrawal (₹)",40000,1000,500000,1000],["years","Withdrawal period (years)",15,1,40,1],["return","Assumed annual return (%)",7,0,15,.5]],sample:[5000000,40000,15,7]},
+  stp:{title:"Model a Systematic Transfer Plan",desc:"Illustrate phased transfers from a source balance into a destination investment. Both return assumptions are hypothetical.",fields:[["corpus","Starting source amount (₹)",3000000,100000,50000000,50000],["transfer","Monthly transfer (₹)",50000,1000,500000,1000],["years","Transfer period (years)",3,1,10,1],["source","Assumed annual source return (%)",5,0,12,.5],["target","Assumed annual destination return (%)",10,0,20,.5]],sample:[3000000,50000,3,5,10]},
+  education:{title:"Plan for future education costs",desc:"Estimate the future cost of education and the monthly investment required under a chosen return assumption.",fields:[["amount","Education cost today (₹)",2500000,100000,30000000,50000],["years","Years until education goal",12,1,25,1],["inflation","Assumed annual education inflation (%)",8,0,15,.5],["return","Assumed annual return (%)",10,0,20,.5]],sample:[2500000,12,8,10]},
+  cagr:{title:"Understand compound annual growth",desc:"Calculate the annualised growth rate between a starting value and an ending value over a specified period.",fields:[["start","Starting investment value (₹)",100000,1000,50000000,1000],["end","Ending investment value (₹)",180000,1000,100000000,1000],["years","Holding period (years)",6,1,50,1]],sample:[100000,180000,6]}
+ };
+ let activePlan="goal";
+ function getVals(){return definitions[activePlan].fields.map((f,i)=>Number($("plan_"+f[0]).value)||0);}
+ function inputField(f){return '<label class="planning-field"><span>'+escape(f[1])+'</span><input type="number" id="plan_'+f[0]+'" min="'+f[3]+'" max="'+f[4]+'" step="'+f[5]+'" value="'+f[2]+'" inputmode="decimal"><small>Sample starting value · adjust to test the scenario</small></label>';}
+ function result(label,value,note){return '<div class="planning-result"><small>'+escape(label)+'</small><strong>'+escape(value)+'</strong><em>'+escape(note||"Illustrative estimate")+'</em></div>';}
+ function annuityDuePayment(fv,r,n){if(n<=0)return 0;if(Math.abs(r)<1e-12)return fv/n;return fv*r/((Math.pow(1+r,n)-1)*(1+r));}
+ function computePlan(){
+  const d=definitions[activePlan],v=getVals();let cards=[],explain="";
+  const monthly=(annual)=>Math.pow(1+annual/100,1/12)-1;
+  if(activePlan==="goal"||activePlan==="education"){
+   const [today,years,inflation,annualReturn]=v,n=years*12,future=today*Math.pow(1+inflation/100,years),sip=annuityDuePayment(future,monthly(annualReturn),n),invested=sip*n;
+   cards=[result("FUTURE GOAL VALUE",short(future),"Inflation-adjusted target"),result("ESTIMATED MONTHLY SIP",rupees(sip),"Beginning-of-month contribution"),result("TOTAL CONTRIBUTIONS",short(invested),"Excludes taxes and costs")];
+   explain="Calculation: future goal = today's goal × (1 + inflation)^years. The SIP assumes contributions at the beginning of each month and a constant effective annual return converted to a monthly rate. Actual returns are variable and not guaranteed.";
+  }
+  if(activePlan==="retirement"){
+   const [expense,years,duration,inflation,pre,post]=v,first=expense*Math.pow(1+inflation/100,years),n=duration*12,r=monthly(post),g=monthly(inflation);let corpus=0;
+   for(let m=0;m<n;m++)corpus+=first*Math.pow(1+g,m)/Math.pow(1+r,m+1);
+   const sip=annuityDuePayment(corpus,monthly(pre),years*12),invested=sip*years*12;
+   cards=[result("TARGET RETIREMENT CORPUS",short(corpus),"At the retirement date"),result("MONTHLY SIP TO BUILD CORPUS",rupees(sip),"Accumulation phase estimate"),result("MONTHLY EXPENSE AT RETIREMENT",rupees(first),"First month, inflation adjusted")];
+   explain="The model inflates current monthly expenses until retirement, then discounts a monthly withdrawal stream that rises with assumed inflation over the retirement period. It assumes constant monthly return rates before and during retirement, end-of-month withdrawals, no existing corpus, no taxes and no fees. This is a simplified planning model, not a retirement recommendation.";
+  }
+  if(activePlan==="swp"){
+   const [corpus,withdrawal,years,annualReturn]=v,n=years*12,r=monthly(annualReturn);let balance=corpus,total=0,months=0,exhausted=false;
+   for(let m=0;m<n;m++){balance*=1+r;balance-=withdrawal;if(balance<0){balance=0;exhausted=true;months=m+1;break;}total+=withdrawal;months=m+1;}
+   if(exhausted)total=months*withdrawal;
+   cards=[result("ESTIMATED ENDING CORPUS",short(balance),exhausted?"Corpus exhausted during period":"After selected withdrawal period"),result("TOTAL WITHDRAWALS",short(total),"Assumes fixed monthly amount"),result("MODELLED WITHDRAWAL MONTHS",String(months),exhausted?"Corpus depleted":"Full selected period")];
+   explain="The model credits an effective monthly return at the start of each month and deducts the fixed withdrawal at month-end. It excludes tax, exit loads, inflation-linked withdrawal increases and market volatility. Real SWP outcomes are not smooth or guaranteed.";
+  }
+  if(activePlan==="stp"){
+   const [corpus,transfer,years,sourceReturn,targetReturn]=v,n=years*12,rs=monthly(sourceReturn),rt=monthly(targetReturn);let source=corpus,target=0,total=0,months=0;
+   for(let m=0;m<n;m++){source*=1+rs;target*=1+rt;const amount=Math.min(transfer,source);source-=amount;target+=amount;total+=amount;months=m+1;if(source<=0)break;}
+   cards=[result("DESTINATION VALUE",short(target),"Includes assumed destination growth"),result("SOURCE BALANCE REMAINING",short(source),"After phased transfers"),result("TOTAL TRANSFERRED",short(total),months+" monthly cycles")];
+   explain="Each month, the source balance earns the assumed source return, then the scheduled transfer (capped at the available source balance) moves to the destination. The destination earns its assumed return before that month's transfer is added. Taxes, exit loads, expenses and actual market movements are excluded.";
+  }
+  if(activePlan==="cagr"){
+   const [start,end,years]=v,rate=start>0&&end>0&&years>0?(Math.pow(end/start,1/years)-1)*100:0,absolute=end-start;
+   cards=[result("COMPOUND ANNUAL GROWTH",rate.toFixed(2)+"%","Annualised mathematical rate"),result("ABSOLUTE CHANGE",short(absolute),absolute>=0?"Increase in value":"Decrease in value"),result("ENDING VALUE",short(end),"User-entered value")];
+   explain="CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1. It smooths the growth rate mathematically and does not describe the actual path or volatility of returns. Enter values from a real statement only when you have them.";
+  }
+  $("planResults").innerHTML=cards.join("");$("planExplain").textContent=explain;
+ }
+ function selectPlan(name){
+  activePlan=name;const d=definitions[name];document.querySelectorAll(".planning-tab").forEach(b=>{const on=b.dataset.plan===name;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});
+  $("planTitle").textContent=d.title;$("planDescription").textContent=d.desc;$("planKicker").textContent="PLANNING TOOL / "+String(Object.keys(definitions).indexOf(name)+1).padStart(2,"0");
+  $("planFields").innerHTML=d.fields.map(inputField).join("");d.fields.forEach(f=>$("plan_"+f[0]).addEventListener("input",computePlan));computePlan();track("Planning Suite","calculator_selected",{calculator:name});
+ }
+ document.querySelectorAll(".planning-tab").forEach(b=>b.addEventListener("click",()=>selectPlan(b.dataset.plan)));
+ $("resetPlan")?.addEventListener("click",()=>{selectPlan(activePlan);track("Planning Suite","assumptions_reset",{calculator:activePlan});});
+ $("planSample")?.addEventListener("click",()=>{const d=definitions[activePlan];d.fields.forEach((f,i)=>$("plan_"+f[0]).value=d.sample[i]);computePlan();track("Planning Suite","sample_scenario_loaded",{calculator:activePlan});});
+ selectPlan("goal");
+ track("Corporate Website","advanced_features_ready",{scheme_profiles:Object.keys(profiles).length,planning_tools:Object.keys(definitions).length});
+})();
