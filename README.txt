@@ -4,7 +4,7 @@ Repository: https://github.com/kishorerathod12-cell/Trust-mf-digital-suite
 Published prototype: https://kishorerathod12-cell.github.io/Trust-mf-digital-suite/
 
 CORPORATE WEBSITE FEATURES
-- Premium TRUST 360 visual system: navy, gold, refined typography and responsive layouts.
+- Official TRUST Mutual Fund logo supplied by the user, applied consistently across the corporate, investor, distributor and WhatsApp experiences; palette aligned to the logo's antique gold and charcoal with deep navy and white supporting colours. Premium TRUST 360 typography and responsive layouts.
 - Discovery-led homepage, goal-first messaging and guided calls to action.
 - TRUST at-a-glance metrics: ₹9,038.54 Cr AUM, 11 schemes, 18,500+ distribution partners, 20 locations, 2.86 lakh folios and 2.32 lakh unique investors, sourced from the official November 2026 NFO presentation; all are dated snapshots.
 - Current NFO spotlight for TRUSTMF Balanced Advantage Fund, using official offer details checked on 10 December 2026. NFO period 1–15 December 2026; minimum investment ₹1,000; scheme riskometer Very High; benchmark CRISIL Hybrid 50+50 – Moderate Index; 1% exit load for redemption/switch-out within 180 days, nil thereafter. The official offer page is linked. This time-sensitive section must be refreshed after the offer period and whenever official terms change.
