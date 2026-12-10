@@ -179,14 +179,14 @@ function renderWA(user){const body=document.getElementById('waBody');if(!body)re
   document.addEventListener("keydown",e=>{if($("readerModal")&&!$("readerModal").hidden){if(e.key==="Escape")closeReader();if(e.key==="Tab"){const items=[...$("readerModal").querySelectorAll('a[href],button:not([disabled])')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}});
   const serviceLinks={
     nav:{label:"Current NAV, historical NAV and latest dividend",url:"https://www.trustmf.com/navs"},
-    factsheet:{label:"Official monthly factsheet and portfolio disclosures",url:"https://www.trustmf.com/Content/2026/11/TRUSTMF%20Fact_20261113175222.pdf"},
+    factsheet:{label:"Official factsheets, portfolio reports and disclosures",url:"https://www.trustmf.com/disclosures"},
     ter:{label:"Total expense ratio and statutory disclosures",url:"https://www.trustmf.com/disclosures"},
-    forms:{label:"Official forms and investor documents",url:"https://www.trustmf.com/"},
+    forms:{label:"Official forms and investor documents",url:"https://www.trustmf.com/downloads/"},
     help:{label:"Investor service contact and grievance support",url:"https://www.trustmf.com/contact-us"}
   };
   document.querySelectorAll("[data-service]").forEach(a=>{const d=serviceLinks[a.dataset.service];if(d){a.href=d.url;a.target="_blank";a.rel="noopener";}a.addEventListener("click",()=>{if(!d)return;$("serviceMessage").innerHTML=escapeHTML(d.label)+' — <a href="'+d.url+'" target="_blank" rel="noopener">Open official TRUST source ↗</a>';trustLog("Investor Information","service_selected",{service:a.dataset.service});});});
   const documentLinks={
-    "SID / KIM / SAI":"https://www.trustmf.com/our-products",
+    "SID / KIM / SAI":"https://www.trustmf.com/downloads/",
     "Investor charter":"https://www.trustmf.com/trustmfsys/wp-content/uploads/2024/03/Investor_Charter.pdf",
     "Riskometer and disclosures":"https://www.trustmf.com/disclosures",
     "Unclaimed dividend / redemption":"https://www.trustmf.com/disclosures"
