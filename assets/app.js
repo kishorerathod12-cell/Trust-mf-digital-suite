@@ -382,3 +382,38 @@ $("downloadPlan")?.addEventListener("click",()=>{
  $("downloadAllocation")?.addEventListener("click",()=>{const vals=[$("equityAllocation").valueAsNumber,$("debtAllocation").valueAsNumber,$("cashAllocation").valueAsNumber],sum=vals.reduce((a,b)=>a+b,0);const csv=[["TRUST 360 — Asset allocation illustration"],["Important","Educational sandbox only; not investment advice."],["Allocation total",sum+"%"],["Asset class","Weight"],...names.map((n,i)=>[n,vals[i]+"%"])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"})),a=document.createElement("a");a.href=url;a.download="trust-360-allocation-illustration.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);track("Asset Allocation Lab","summary_downloaded",{total:sum});});
  update();track("Asset Allocation Lab","initialized",{sample_mix:"balanced"});
 })();
+
+
+/* Searchable mutual fund glossary */
+(function(){
+ const $=id=>document.getElementById(id),track=(feature,action,details={})=>window.TRUSTExperienceLog?.track(feature,action,details);
+ const terms=[
+  ["NAV","basics","Net Asset Value","The per-unit value of a mutual fund scheme, calculated from its assets and liabilities after accounting for permissible expenses. NAV changes as the value of the scheme's portfolio changes."],
+  ["AUM","basics","Assets Under Management","The market value of assets managed by a scheme or an asset management company at a stated date. AUM is a size measure, not a measure of performance or quality."],
+  ["AMC","basics","Asset Management Company","The company appointed to manage the mutual fund's schemes and operations under the applicable regulatory framework."],
+  ["SIP","transactions","Systematic Investment Plan","A method of investing a fixed amount at regular intervals in a mutual fund scheme. SIPs do not assure returns or protect against loss."],
+  ["SWP","transactions","Systematic Withdrawal Plan","A facility that allows an investor to withdraw a specified amount at regular intervals by redeeming units, subject to scheme terms and available balance."],
+  ["STP","transactions","Systematic Transfer Plan","A facility to transfer a specified amount at regular intervals from one scheme to another, subject to scheme terms, transaction rules and applicable taxes."],
+  ["IDCW","transactions","Income Distribution cum Capital Withdrawal","A distribution option under which a scheme may distribute income, subject to availability and applicable rules. A distribution is not extra return; the scheme NAV is adjusted accordingly."],
+  ["Exit load","documents","Redemption charge","A charge that may apply when units are redeemed or switched within a specified period. The applicable rate and period are set out in scheme documents."],
+  ["TER","documents","Total Expense Ratio","The annual recurring expenses charged to a scheme, expressed as a percentage of its daily net assets. Check the latest disclosed TER for the relevant scheme and plan."],
+  ["Benchmark","risk","Reference index","An index or reference measure used to compare a scheme's performance. The benchmark should be relevant to the scheme's objective and mandate."],
+  ["Riskometer","risk","Scheme risk indicator","A standardised indicator of the level of risk associated with a mutual fund scheme. It is not a personal risk score or a guarantee of future risk."],
+  ["Duration","risk","Interest-rate sensitivity measure","A measure used to estimate how sensitive a debt security or portfolio may be to changes in interest rates. Modified duration is commonly used as a price-sensitivity measure."],
+  ["Credit risk","risk","Risk of issuer default or downgrade","The possibility that an issuer may fail to meet payment obligations or that its credit quality may deteriorate, affecting the value of a debt investment."],
+  ["Tracking difference","risk","Index return gap","The difference between the return of a passive scheme and the return of its tracked index over a stated period. Expenses and implementation can contribute to the gap."],
+  ["CAGR","risk","Compound Annual Growth Rate","A mathematical measure of the annualised growth rate between a starting value and an ending value over a period. It does not show the path or volatility of returns."],
+  ["XIRR","risk","Annualised return for dated cash flows","A method of calculating an annualised return when investments and withdrawals occur on different dates. The result depends on the amount and timing of each cash flow."],
+  ["SID","documents","Scheme Information Document","The primary scheme document describing the scheme objective, asset allocation, investment strategy, risks, benchmark, expenses, loads and other important terms."],
+  ["KIM / SAI","documents","Key Information Memorandum / Statement of Additional Information","The KIM summarises key scheme information. The SAI contains common information about the mutual fund, AMC, trustees and service providers."]
+ ];
+ function render(){
+  const q=($("glossarySearch").value||"").trim().toLowerCase(),cat=$("glossaryCategory").value;let count=0;
+  $("glossaryGrid").innerHTML=terms.map((t,i)=>{const ok=(cat==="all"||cat===t[1])&&(!q||t.join(" ").toLowerCase().includes(q));if(!ok)return "";count++;return '<details class="glossary-card" data-term="'+i+'"><summary>'+t[0]+'</summary><small>'+t[2].toUpperCase()+'</small><p>'+t[3]+'</p></details>';}).join("");
+  $("glossaryCount").textContent=count+" term"+(count===1?"":"s")+" shown";$("glossaryEmpty").hidden=count!==0;
+  $("glossaryGrid").querySelectorAll("details").forEach(el=>el.addEventListener("toggle",()=>{if(el.open)track("Investor Glossary","term_opened",{term:terms[Number(el.dataset.term)][0]});}));
+ }
+ $("glossarySearch")?.addEventListener("input",()=>{render();track("Investor Glossary","search_used",{query_length:$("glossarySearch").value.length});});
+ $("glossaryCategory")?.addEventListener("change",()=>{render();track("Investor Glossary","topic_filter_changed",{topic:$("glossaryCategory").value});});
+ render();
+})();
