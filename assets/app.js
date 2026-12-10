@@ -216,22 +216,28 @@ document.querySelectorAll(".faq-list details").forEach((item,index)=>{
  const short=n=>{n=Number(n)||0;const sign=n<0?"-":"";n=Math.abs(n);if(n>=10000000)return sign+"₹"+(n/10000000).toFixed(2)+" Cr";if(n>=100000)return sign+"₹"+(n/100000).toFixed(2)+" L";return rupees(sign?-n:n);};
  const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const profiles={
-  flexi:{name:"TRUSTMF Flexi Cap Fund",category:"Equity · Flexi Cap",risk:"Very High",directNav:"₹13.59",regularNav:"₹13.02",aum:"₹1,020.18 Cr",min:"₹1,000",objective:"Dynamic equity exposure across large, mid and small-cap stocks."},
-  mid:{name:"TRUSTMF Mid Cap Fund",category:"Equity · Mid Cap",risk:"Very High",directNav:"₹12.42",regularNav:"₹12.27",aum:"₹728.05 Cr",min:"₹1,000",objective:"Equity exposure focused on mid-cap companies."},
-  small:{name:"TRUSTMF Small Cap Fund",category:"Equity · Small Cap",risk:"Very High",directNav:"₹14.19",regularNav:"₹13.72",aum:"₹3,981.13 Cr",min:"₹1,000",objective:"Equity exposure focused on small-cap companies."},
-  multi:{name:"TRUSTMF Multi Cap Fund",category:"Equity · Multi Cap",risk:"Very High",directNav:"₹12.55",regularNav:"₹12.25",aum:"₹972.86 Cr",min:"₹1,000",objective:"Equity exposure across market capitalisations."},
-  largemid:{name:"TRUSTMF Large & Mid Cap Fund",category:"Equity · Large & Mid Cap",risk:"Very High",directNav:"₹10.64",regularNav:"₹10.57",aum:"₹459.30 Cr",min:"₹1,000",objective:"Equity exposure across large and mid-cap companies."},
-  arbitrage:{name:"TRUSTMF Arbitrage Fund",category:"Hybrid · Arbitrage",risk:"Low",directNav:"₹10.8174",regularNav:"₹10.7101",aum:"₹158.55 Cr",min:"₹1,000",objective:"Arbitrage-oriented hybrid strategy."},
-  corporate:{name:"TRUSTMF Corporate Bond Fund",category:"Debt · Corporate Bond",risk:"Low to Moderate",directNav:"₹1,283.6243",regularNav:"₹1,264.0326",aum:"₹100.78 Cr",min:"₹1,000",objective:"Debt exposure in corporate bonds."},
-  short:{name:"TRUSTMF Short Term Fund",category:"Debt · Short Term",risk:"Low to Moderate",directNav:"₹1,372.6932",regularNav:"₹1,336.6851",aum:"₹104.29 Cr",min:"₹1,000",objective:"Short-term debt and money-market instruments."},
-  money:{name:"TRUSTMF Money Market Fund",category:"Debt · Money Market",risk:"Low to Moderate",directNav:"₹1,340.035",regularNav:"₹1,327.6405",aum:"₹259.27 Cr",min:"₹1,000",objective:"Money-market instrument exposure."},
-  liquid:{name:"TRUSTMF Liquid Fund",category:"Debt · Liquid",risk:"Low to Moderate",directNav:"₹1,393.6618",regularNav:"₹1,381.862",aum:"₹1,224.77 Cr",min:"₹1,000",objective:"Short-maturity debt and money-market instruments."},
-  overnight:{name:"TRUSTMF Overnight Fund",category:"Debt · Overnight",risk:"Low",directNav:"₹1,318.3501",regularNav:"₹1,315.0936",aum:"₹29.36 Cr",min:"₹1,000",objective:"Overnight securities with one-business-day maturity."}
+  flexi:{name:"TRUSTMF Flexi Cap Fund",category:"Equity · Flexi Cap",risk:"Very High",directNav:"₹13.59",regularNav:"₹13.02",aum:"₹1,020.18 Cr",aumCr:1020.18,min:"₹1,000",objective:"Dynamic equity exposure across large, mid and small-cap stocks."},
+  mid:{name:"TRUSTMF Mid Cap Fund",category:"Equity · Mid Cap",risk:"Very High",directNav:"₹12.42",regularNav:"₹12.27",aum:"₹728.05 Cr",aumCr:728.05,min:"₹1,000",objective:"Equity exposure focused on mid-cap companies."},
+  small:{name:"TRUSTMF Small Cap Fund",category:"Equity · Small Cap",risk:"Very High",directNav:"₹14.19",regularNav:"₹13.72",aum:"₹3,981.13 Cr",aumCr:3981.13,min:"₹1,000",objective:"Equity exposure focused on small-cap companies."},
+  multi:{name:"TRUSTMF Multi Cap Fund",category:"Equity · Multi Cap",risk:"Very High",directNav:"₹12.55",regularNav:"₹12.25",aum:"₹972.86 Cr",aumCr:972.86,min:"₹1,000",objective:"Equity exposure across market capitalisations."},
+  largemid:{name:"TRUSTMF Large & Mid Cap Fund",category:"Equity · Large & Mid Cap",risk:"Very High",directNav:"₹10.64",regularNav:"₹10.57",aum:"₹459.30 Cr",aumCr:459.3,min:"₹1,000",objective:"Equity exposure across large and mid-cap companies."},
+  arbitrage:{name:"TRUSTMF Arbitrage Fund",category:"Hybrid · Arbitrage",risk:"Low",directNav:"₹10.8174",regularNav:"₹10.7101",aum:"₹158.55 Cr",aumCr:158.55,min:"₹1,000",objective:"Arbitrage-oriented hybrid strategy."},
+  corporate:{name:"TRUSTMF Corporate Bond Fund",category:"Debt · Corporate Bond",risk:"Low to Moderate",directNav:"₹1,283.6243",regularNav:"₹1,264.0326",aum:"₹100.78 Cr",aumCr:100.78,min:"₹1,000",objective:"Debt exposure in corporate bonds."},
+  short:{name:"TRUSTMF Short Term Fund",category:"Debt · Short Term",risk:"Low to Moderate",directNav:"₹1,372.6932",regularNav:"₹1,336.6851",aum:"₹104.29 Cr",aumCr:104.29,min:"₹1,000",objective:"Short-term debt and money-market instruments."},
+  money:{name:"TRUSTMF Money Market Fund",category:"Debt · Money Market",risk:"Low to Moderate",directNav:"₹1,340.035",regularNav:"₹1,327.6405",aum:"₹259.27 Cr",aumCr:259.27,min:"₹1,000",objective:"Money-market instrument exposure."},
+  liquid:{name:"TRUSTMF Liquid Fund",category:"Debt · Liquid",risk:"Low to Moderate",directNav:"₹1,393.6618",regularNav:"₹1,381.862",aum:"₹1,224.77 Cr",aumCr:1224.77,min:"₹1,000",objective:"Short-maturity debt and money-market instruments."},
+  overnight:{name:"TRUSTMF Overnight Fund",category:"Debt · Overnight",risk:"Low",directNav:"₹1,318.3501",regularNav:"₹1,315.0936",aum:"₹29.36 Cr",aumCr:29.36,min:"₹1,000",objective:"Overnight securities with one-business-day maturity."}
  };
  function filterProfiles(){
   const q=($("schemeSearch")?.value||"").trim().toLowerCase(),cat=$("schemeCategory")?.value||"all",risk=$("schemeRisk")?.value||"all";let count=0;
   document.querySelectorAll(".scheme-card").forEach(card=>{const p=profiles[card.dataset.scheme],ok=(cat==="all"||card.dataset.category===cat)&&(risk==="all"||card.dataset.risk===risk)&&(!q||(card.dataset.search+" "+p.name+" "+p.objective).toLowerCase().includes(q));card.hidden=!ok;if(ok)count++;});
-  $("schemeCount").textContent=count+" sample profile"+(count===1?"":"s")+" shown";$("schemeEmpty").hidden=count!==0;
+  $("schemeCount").textContent=count+" scheme"+(count===1?"":"s")+" shown";$("schemeEmpty").hidden=count!==0;renderAumChart();
+ }
+ function renderAumChart(){
+  const visible=[...document.querySelectorAll(".scheme-card:not([hidden])")].map(card=>profiles[card.dataset.scheme]).filter(Boolean).sort((a,b)=>b.aumCr-a.aumCr);
+  const total=visible.reduce((sum,p)=>sum+p.aumCr,0),max=Math.max(1,...visible.map(p=>p.aumCr));
+  $("schemeAumTotal").textContent="₹"+total.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+" Cr";
+  $("schemeAumChart").innerHTML=visible.map(p=>{const width=p.aumCr/max*100,share=total?p.aumCr/total*100:0;return '<div class="aum-row"><div class="aum-row-head"><span>'+escape(p.name)+'</span><b>₹'+p.aumCr.toFixed(2)+' Cr</b></div><div class="aum-track"><i style="width:'+width.toFixed(2)+'%"></i></div><div class="aum-row-foot">'+share.toFixed(2)+'% of selected AUM</div></div>';}).join("");
  }
  ["schemeSearch","schemeCategory","schemeRisk"].forEach(id=>$(id)?.addEventListener(id==="schemeSearch"?"input":"change",()=>{filterProfiles();track("Scheme Discovery Lab","filters_changed",{category:$("schemeCategory").value,risk:$("schemeRisk").value,query_length:$("schemeSearch").value.length});}));
  const selected=()=>[...document.querySelectorAll(".compare-check input:checked")].map(x=>x.value);
