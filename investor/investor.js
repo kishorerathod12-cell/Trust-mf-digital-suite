@@ -106,7 +106,6 @@ document.addEventListener('click',e=>{
  const view=e.target.closest('[data-view]');if(view&&view.matches('[data-view]')&&e.target===view){showView(view.dataset.view);return}
  const flow=e.target.closest('[data-open-flow]');if(flow){e.preventDefault();if(flow.dataset.scheme)chosenScheme=flow.dataset.scheme;openFlow(flow.dataset.openFlow,flow.dataset.transaction||'Purchase');return}
  const nav=e.target.closest('[data-view]');if(nav&&nav.tagName==='BUTTON'){e.preventDefault();showView(nav.dataset.view);return}
- const holding=e.target.closest('[data-scheme]');if(holding&&holding.tagName==='BUTTON'&&!holding.dataset.openFlow){document.querySelectorAll('.holding-detail').forEach(x=>x.hidden=true);const d=$('detail-'+holding.dataset.scheme);if(d)d.hidden=false;return}
 });
 document.querySelectorAll('.transaction-card').forEach((b,i)=>{b.dataset.openFlow='existing';b.dataset.transaction=['Purchase','SIP','Switch','Redemption','Manage SIP','SWP/STP'][i]||'Purchase'});
 document.querySelectorAll('[data-scheme]').forEach(btn=>{if(btn.dataset.openFlow)return;btn.addEventListener('click',()=>{const d=$('detail-'+btn.dataset.scheme);if(d)d.hidden=!d.hidden})});
