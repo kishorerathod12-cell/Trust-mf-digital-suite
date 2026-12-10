@@ -290,3 +290,28 @@
  .trust-ai-widget{right:10px;bottom:75px;width:calc(100vw - 20px);height:min(570px,calc(100vh - 100px))}
 }
 @media(prefers-reduced-motion:reduce){.assistant-pulse{animation:none}.assistant-float{transition:none}}
+
+/* Corporate header: clear investor and distributor entry points */
+.corp-actions{gap:10px}
+.portal-menu{position:relative;flex-shrink:0}.portal-dropdown{position:relative}
+.portal-trigger{display:inline-flex;align-items:center;gap:12px;list-style:none;white-space:nowrap;cursor:pointer}
+.portal-trigger::-webkit-details-marker{display:none}
+.portal-trigger span{font-size:15px;color:#dfc98f;transition:transform .2s}
+.portal-dropdown[open] .portal-trigger span{transform:rotate(180deg)}
+.portal-dropdown-panel{position:absolute;right:0;top:calc(100% + 13px);width:292px;padding:8px;background:#fff;border:1px solid #e7dfd0;box-shadow:0 22px 55px #14243a24;z-index:90}
+.portal-dropdown-panel:before{content:"";position:absolute;right:25px;top:-7px;width:12px;height:12px;background:#fff;border-left:1px solid #e7dfd0;border-top:1px solid #e7dfd0;transform:rotate(45deg)}
+.portal-dropdown-panel>a{position:relative;display:flex;align-items:center;gap:13px;padding:13px 12px;border-bottom:1px solid #f0ece4;transition:background .18s}
+.portal-dropdown-panel>a:last-child{border-bottom:0}.portal-dropdown-panel>a:hover{background:#f8f6f0}
+.portal-option-icon{width:35px;height:35px;display:grid;place-items:center;flex:0 0 35px;background:#f1ecdf;color:#9b793e;font-size:17px}
+.portal-dropdown-panel b{display:block;color:#172f49;font-size:11px}
+.portal-dropdown-panel small{display:block;margin-top:4px;color:#788594;font-size:9px;line-height:1.4}
+.distributor-login{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:13px 14px;border-color:#b9ad94;color:#263d54;font-size:10px}
+.distributor-login:hover{background:#f4f1e9;border-color:#a5802c}
+@media(max-width:1100px) and (min-width:761px){.corp-actions{gap:7px}.distributor-login{padding:11px 9px;font-size:9px}.portal-trigger{padding:12px 11px;font-size:9px}}
+@media(max-width:760px){
+ .corp-actions{gap:7px;margin-left:auto}.corp-actions .header-kyc{display:none}
+ .portal-trigger{min-height:40px;padding:10px 12px;font-size:10px}
+ .distributor-login{min-height:40px;padding:10px 11px;font-size:9px}
+ .portal-dropdown-panel{position:fixed;top:118px;right:12px;width:min(310px,calc(100vw - 24px))}
+}
+@media(max-width:390px){.corp-nav-in{gap:8px}.corp-brand .trust-logo{width:158px}.portal-trigger{padding:9px 10px;font-size:9px;gap:6px}.distributor-login{padding:9px 8px;font-size:8px}}
