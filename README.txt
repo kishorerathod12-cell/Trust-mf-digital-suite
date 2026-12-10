@@ -6,18 +6,20 @@ Published prototype: https://kishorerathod12-cell.github.io/Trust-mf-digital-sui
 CORPORATE WEBSITE FEATURES
 - Premium TRUST 360 visual system: navy, gold, refined typography and responsive layouts.
 - Discovery-led homepage, goal-first messaging and guided calls to action.
+- TRUST at-a-glance metrics: ₹9,038.54 Cr AUM, 11 schemes, 18,500+ distribution partners, 20 locations, 2.86 lakh folios and 2.32 lakh unique investors, sourced from the official November 2026 NFO presentation; all are dated snapshots.
 - Current NFO spotlight for TRUSTMF Balanced Advantage Fund, using official offer details checked on 10 December 2026. NFO period 1–15 December 2026; minimum investment ₹1,000; scheme riskometer Very High; benchmark CRISIL Hybrid 50+50 – Moderate Index; 1% exit load for redemption/switch-out within 180 days, nil thereafter. The official offer page is linked. This time-sensitive section must be refreshed after the offer period and whenever official terms change.
 - TRUST investment philosophy section: Terminal Value Investing, with Leadership, Intangibles and Megatrends.
 - Goal Studio with life-goal selector, inflation-adjusted future goal value and illustrative SIP calculation.
 - Guided investor starting-point journey: three-step education pathway based on investor stage, time horizon and comfort with market fluctuations. Not a risk assessment or recommendation.
 - Fund category explorer with filters and search.
-- TRUST Scheme Explorer with 11 actual TRUST scheme listings, category/risk filters, search, shortlist and side-by-side comparison. Direct Plan–Growth and Regular Plan–Growth NAV snapshots are dated 3 December 2026; AUM is dated 31 October 2026; minimum investment and scheme riskometer labels are taken from TRUST's official product listing. NAV values vary by plan and option; verify current figures on the official NAV page.
+- TRUST Scheme Explorer with 11 actual TRUST scheme listings, category/risk filters, search, shortlist and side-by-side comparison. Direct Plan–Growth and Regular Plan–Growth NAV snapshots are dated 3 December 2026 from TRUST's official NAV page; AUM is dated 31 October 2026; minimum investment and scheme riskometer labels are taken from TRUST's official product listing. NAV values vary by plan and option; verify current figures on the official NAV page.
 - Asset Allocation Playground with editable equity/debt/cash weights, sample presets, 100% validation, explanatory context and CSV export.
 - Four basic calculators: SIP, lumpsum, step-up SIP and inflation impact.
 - Six advanced planning tools: Goal SIP, retirement corpus planner, SWP simulator, STP simulator, education planner and CAGR calculator.
 - Dynamic projection chart and CSV download for planning assumptions/results.
 - Educational risk-perspective questionnaire (not a validated risk profiler).
-- Learning Academy, insight previews, investor FAQs and disclosure navigation.
+- Learning Academy and Insights reader with expanded educational modules, takeaways, accessible modal navigation and keyboard controls.
+- Investor FAQs and disclosure navigation connected to official TRUST NAV, factsheet, disclosure, investor charter and contact sources.
 - Investor support centre with official TRUST contact links and grievance escalation guidance.
 - Experience Diagnostics: browser-console and on-page feature/action logging. Logs contain interaction metadata only; no PAN, folio, account, phone, email or investor portfolio data is collected.
 
