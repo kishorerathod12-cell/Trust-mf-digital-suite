@@ -12,7 +12,7 @@ CORPORATE WEBSITE FEATURES
 - Goal Studio with life-goal selector, inflation-adjusted future goal value and illustrative SIP calculation.
 - Guided investor starting-point journey: three-step education pathway based on investor stage, time horizon and comfort with market fluctuations. Not a risk assessment or recommendation.
 - Fund category explorer with filters and search.
-- TRUST Scheme Explorer with 11 actual TRUST scheme listings, category/risk filters, search, shortlist and side-by-side comparison. Direct Plan–Growth and Regular Plan–Growth NAV snapshots are dated 3 December 2026 from TRUST's official NAV page; AUM is dated 31 October 2026; minimum investment and scheme riskometer labels are taken from TRUST's official product listing. NAV values vary by plan and option; verify current figures on the official NAV page.
+- TRUST Scheme Explorer with 11 actual TRUST scheme listings, category/risk filters, search, shortlist, side-by-side comparison and an interactive AUM-by-scheme chart. Direct Plan–Growth and Regular Plan–Growth NAV snapshots are dated 3 December 2026 from TRUST's official NAV page; AUM is dated 31 October 2026; minimum investment and scheme riskometer labels are taken from TRUST's official product listing. NAV values vary by plan and option; verify current figures on the official NAV page.
 - Asset Allocation Playground with editable equity/debt/cash weights, sample presets, 100% validation, explanatory context and CSV export.
 - Four basic calculators: SIP, lumpsum, step-up SIP and inflation impact.
 - Six advanced planning tools: Goal SIP, retirement corpus planner, SWP simulator, STP simulator, education planner and CAGR calculator.
