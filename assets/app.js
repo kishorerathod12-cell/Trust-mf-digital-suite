@@ -417,3 +417,14 @@ $("downloadPlan")?.addEventListener("click",()=>{
  $("glossaryCategory")?.addEventListener("change",()=>{render();track("Investor Glossary","topic_filter_changed",{topic:$("glossaryCategory").value});});
  render();
 })();
+
+
+/* Date-aware NFO status; the offer terms themselves remain linked to the official source */
+(function(){
+ const el=document.getElementById("nfoStatus");if(!el)return;
+ const today=new Date();today.setHours(0,0,0,0);
+ const start=new Date(2026,11,1),close=new Date(2026,11,15);
+ if(today<start)el.textContent="NFO OPENS · 01 DECEMBER 2026";
+ else if(today<=close)el.textContent="NFO OPEN · CLOSES 15 DECEMBER 2026";
+ else el.textContent="NFO CLOSED · OFFER PERIOD 01–15 DECEMBER 2026";
+})();
