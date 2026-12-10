@@ -187,3 +187,8 @@
  .feature-invest-cta .btn{width:100%}
 }
 @media(max-width:390px){.hero-ctas{grid-template-columns:1fr}.hero-ctas .btn{min-height:48px}}
+
+/* Compact hero headline so the primary actions sit above the fold */
+.corp-hero .hero-copy h1{font-size:clamp(42px,4.2vw,58px);line-height:1.04;letter-spacing:-.035em;max-width:560px}
+.corp-hero .hero-copy h1 em{display:block}
+@media(max-width:760px){.corp-hero .hero-copy h1{font-size:clamp(36px,8vw,48px);line-height:1.06;max-width:520px}}
