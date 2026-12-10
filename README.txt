@@ -11,7 +11,7 @@ CORPORATE WEBSITE FEATURES
 - Goal Studio with life-goal selector, inflation-adjusted future goal value and illustrative SIP calculation.
 - Guided investor starting-point journey: three-step education pathway based on investor stage, time horizon and comfort with market fluctuations. Not a risk assessment or recommendation.
 - Fund category explorer with filters and search.
-- Scheme Discovery Lab with six fictional sample profiles, category/risk filters, shortlist and side-by-side comparison. Profiles are explicitly labelled as fictional; no actual scheme names, NAV, returns, AUM, TER or riskometer values are fabricated.
+- TRUST Scheme Explorer with 11 actual TRUST scheme listings, category/risk filters, search, shortlist and side-by-side comparison. Direct Plan–Growth and Regular Plan–Growth NAV snapshots are dated 3 December 2026; AUM is dated 31 October 2026; minimum investment and scheme riskometer labels are taken from TRUST's official product listing. NAV values vary by plan and option; verify current figures on the official NAV page.
 - Asset Allocation Playground with editable equity/debt/cash weights, sample presets, 100% validation, explanatory context and CSV export.
 - Four basic calculators: SIP, lumpsum, step-up SIP and inflation impact.
 - Six advanced planning tools: Goal SIP, retirement corpus planner, SWP simulator, STP simulator, education planner and CAGR calculator.
@@ -42,7 +42,7 @@ Latest deployment should be checked in GitHub Actions:
 https://github.com/kishorerathod12-cell/Trust-mf-digital-suite/actions
 
 IMPORTANT PRODUCTION GAPS
-- No live scheme master, NAV, performance, AUM, TER, portfolio, riskometer, NFO CMS or disclosure feed is connected.
+- No live scheme master, NAV, performance, AUM, TER, portfolio, riskometer, NFO CMS or disclosure feed is connected. The displayed scheme snapshot is a dated official-data reference and must be refreshed from TRUST sources before production.
 - No KFin/RTA, KYC, payment, investor authentication, CRM, email/SMS, chatbot or WhatsApp Business API is connected.
-- Official content, current offer details, regulatory disclosures, accessibility (WCAG), privacy/consent, analytics governance, security, legal/compliance and brand approvals are required before production.
+- Official content, current offer details, regulatory disclosures, accessibility (WCAG), privacy/consent, analytics governance, security, legal/compliance and brand approvals are required before production. The NFO spotlight reflects the official Balanced Advantage Fund offer period 1–15 December 2026 as checked on 10 December 2026 and must be updated/removed after the offer closes.
 - Public GitHub repository exposes source code. Never add API keys, credentials, real investor data or confidential internal material.
