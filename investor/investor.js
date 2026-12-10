@@ -29,4 +29,4 @@ $('resetDemo').onclick=()=>{showView('overview');toast('Demo workspace reset. Sa
 document.querySelectorAll('[data-scheme]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.scheme;document.querySelectorAll('.holding-detail').forEach(x=>x.hidden=true);$('detail-'+id).hidden=false;}));
 $('folioFilter').addEventListener('change',e=>{document.querySelectorAll('.detail-holding').forEach((b,i)=>{const folio=i===2?'7390':'4821';b.hidden=e.target.value!=='all'&&e.target.value!==folio;const detail=$('detail-'+b.dataset.scheme);if(detail)detail.hidden=true;});});
 $('profileBtn').onclick=()=>toast('Profile and account settings are part of the next portal build.');
-showView('overview');})();
+})();
